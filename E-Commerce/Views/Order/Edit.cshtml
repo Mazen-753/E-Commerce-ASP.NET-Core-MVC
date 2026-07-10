@@ -1,0 +1,225 @@
+﻿@model Order
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .edit-order-container {
+        background-color: var(--bg-card);
+        border-radius: 16px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+        padding: 30px;
+        max-width: 800px;
+        margin: 40px auto;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .edit-order-container:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+    .page-title {
+        color: var(--text-primary);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 700;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        display: block;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .edit-order-form {
+        background-color: var(--bg-elevated);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-label {
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 8px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .form-label:hover {
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+
+    .form-control, .form-select {
+        background-color: var(--bg-main);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: 8px;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:hover, .form-select:hover {
+            box-shadow: 0 4px 8px rgba(212, 175, 55, 0.15);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--bg-main);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.2);
+            color: var(--text-primary);
+        }
+
+    textarea.form-control {
+        resize: none;
+        min-height: 120px;
+    }
+
+    .form-control:disabled {
+        background-color: var(--bg-elevated);
+        color: var(--text-muted);
+    }
+
+    .action-btn {
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 7px 14px rgba(212, 175, 55, 0.4);
+        }
+
+    .btn-secondary {
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+    }
+
+        .btn-secondary:hover {
+            background-color: #2a2a2a;
+            transform: translateY(-3px) scale(1.03);
+        }
+
+    .text-danger {
+        color: #ff6b6b !important;
+        font-size: 0.875rem;
+    }
+
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .is-valid {
+        border-color: #28a745 !important;
+    }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .edit-order-container {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="edit-order-container">
+    <h1 class="page-title">Edit Order</h1>
+
+    <div class="edit-order-form">
+        <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="UserId" />
+
+            <div class="mb-4">
+                <label asp-for="OrderDate" class="form-label">Order Date</label>
+                <input asp-for="OrderDate" class="form-control" type="datetime-local" id="orderDate" required />
+                <span asp-validation-for="OrderDate" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="TotalAmount" class="form-label">Total Amount</label>
+                <input asp-for="TotalAmount" class="form-control" placeholder="Enter total amount" required />
+                <span asp-validation-for="TotalAmount" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<OrderStatus>()" required>
+                    <option value="">-- Select Status --</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ShippingAddress" class="form-label">Shipping Address</label>
+                <textarea asp-for="ShippingAddress" class="form-control" rows="4" placeholder="Enter shipping address" required></textarea>
+                <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+            </div>
+
+            @if (Model.Payment != null)
+            {
+                <div class="mb-4">
+                    <label class="form-label">Payment Status</label>
+                    <input class="form-control" value="@Model.Payment.Staues" disabled />
+                </div>
+            }
+
+            <div class="d-flex justify-content-end mt-4 gap-3">
+                <button type="submit" class="btn btn-primary action-btn">Save</button>
+                <a href="@Url.Action("Index", "Order")" class="btn btn-secondary action-btn">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var orderDateInput = document.getElementById('orderDate');
+        var currentDate = new Date().toISOString().slice(0, 16);
+        orderDateInput.setAttribute('min', currentDate);
+
+        document.querySelectorAll('.form-control, .form-select').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.style.transform = 'translateX(5px)';
+            });
+
+            input.addEventListener('blur', function () {
+                this.parentElement.style.transform = 'translateX(0)';
+            });
+        });
+    });
+</script>

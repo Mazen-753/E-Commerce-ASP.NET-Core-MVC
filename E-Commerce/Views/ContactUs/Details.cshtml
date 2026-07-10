@@ -1,0 +1,130 @@
+﻿@model ContactUs
+@{
+    ViewData["Title"] = "تفاصيل الرسالة";
+}
+
+<div class="noir-bg" dir="rtl" style="min-height: 100vh;">
+    <div class="container mt-4">
+        <h1 class="gold-title text-center mb-4">Message Details</h1>
+
+        <div class="card noir-card shadow">
+            <div class="card-body">
+                <dl class="row noir-text">
+                    <dt class="col-sm-3"> Request Type:</dt>
+                    <dd class="col-sm-9">@Model.Request</dd>
+
+                    <dt class="col-sm-3">Message:</dt>
+                    <dd class="col-sm-9">@Model.UserRequestingString</dd>
+
+                    <dt class="col-sm-3">رقم الهاتف:</dt>
+                    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                    <dt class="col-sm-3">الحالة:</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.IsRead)
+                        {
+                            <span class="badge noir-status">تم القراءة</span>
+                        }
+                        else
+                        {
+                            <span class="badge noir-alert">غير مقروء</span>
+                        }
+                    </dd>
+
+                    @if (!string.IsNullOrEmpty(Model.UserImage))
+                    {
+                        <dt class="col-sm-3">الصورة المرفقة:</dt>
+                        <dd class="col-sm-9">
+                            <img src="@Model.UserImage" alt="صورة الطلب" class="img-thumbnail noir-thumbnail" style="max-width: 200px;" />
+                        </dd>
+                    }
+                </dl>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="Index" class="btn noir-btn-secondary">العودة للقائمة</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Chat" asp-route-userId="@Model.UserId" class="btn noir-btn-gold">الرد على المستخدم</a>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    .noir-bg {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+    }
+
+    .gold-title {
+        color: var(--text-primary);
+        font-weight: 700;
+        border-bottom: 2px solid var(--gold);
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    .noir-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+    }
+
+    .noir-text {
+        color: var(--text-primary);
+    }
+
+    .noir-status {
+        background: rgba(76, 175, 80, 0.15);
+        color: #a5d6a7;
+        border: 1px solid rgba(76, 175, 80, 0.4);
+    }
+
+    .noir-alert {
+        background: rgba(212, 175, 55, 0.15);
+        color: var(--gold-soft);
+        border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .noir-thumbnail {
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-elevated);
+    }
+
+    .noir-btn-secondary {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+    }
+
+        .noir-btn-secondary:hover {
+            background-color: #242424;
+            color: var(--text-primary);
+        }
+
+    .noir-btn-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        border: none;
+        color: #0a0a0a;
+        font-weight: 600;
+        margin-left: 8px;
+    }
+
+        .noir-btn-gold:hover {
+            filter: brightness(1.1);
+            color: #0a0a0a;
+        }
+</style>

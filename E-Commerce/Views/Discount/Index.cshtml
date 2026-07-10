@@ -1,0 +1,212 @@
+﻿@model IEnumerable<Discount>
+
+@{
+    ViewData["Title"] = "Discounts List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --bg-elevated: #1c1c1c;
+            --border-subtle: #2a2a2a;
+            --gold: #d4af37;
+            --gold-soft: #e8c766;
+            --text-primary: #f2f2f2;
+            --text-muted: #9a9a9a;
+        }
+
+        body {
+            background-color: var(--bg-main) !important;
+        }
+
+        .container {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-subtle);
+            margin: 60px auto;
+            max-width: 1150px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .container:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            }
+
+        h1 {
+            color: var(--gold-soft);
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .btn-custom {
+            border-radius: 30px;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+
+            .btn-custom:active {
+                transform: scale(0.96);
+            }
+
+        .btn-create {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+            border: none;
+        }
+
+            .btn-create:hover {
+                filter: brightness(1.1);
+                box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+                color: #0a0a0a;
+            }
+
+        .btn-back {
+            background-color: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+            .btn-back:hover {
+                background-color: #242424;
+                color: var(--gold-soft);
+            }
+
+        .table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+            .table th,
+            .table td {
+                padding: 16px;
+                text-align: left;
+                border-bottom: 1px solid var(--border-subtle);
+                font-size: 16px;
+                font-weight: 500;
+                color: var(--text-primary);
+            }
+
+            .table thead {
+                background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+                color: #0a0a0a;
+                text-transform: uppercase;
+            }
+
+        .table-striped tbody tr:nth-child(odd) {
+            background-color: var(--bg-card);
+        }
+
+        .table-striped tbody tr:nth-child(even) {
+            background-color: var(--bg-elevated);
+        }
+
+        .table tbody tr:hover {
+            background-color: #242424;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown .btn {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .dropdown-menu {
+            background-color: var(--bg-elevated);
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .dropdown-item {
+            color: var(--text-primary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+            .dropdown-item:hover {
+                background-color: #2a2a2a;
+                color: var(--gold-soft);
+            }
+
+        .no-discount {
+            font-size: 18px;
+            color: var(--text-muted);
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .actions-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+    </style>
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="actions-row">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-back btn-custom">← Back to Home</a>
+        <a href="@Url.Action("Create", "Discount")" class="btn btn-create btn-custom">+ Create New Discount</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="no-discount">No discounts available at the moment.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Discount Rate</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Usage Limit</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var discount in Model)
+                {
+                    <tr>
+                        <td>@discount.Name</td>
+                        <td>@discount.DiscountRate%</td>
+                        <td>@discount.StartDate.ToShortDateString()</td>
+                        <td>@discount.EndDate.ToShortDateString()</td>
+                        <td>@discount.CouponCounter</td>
+                        <td>@discount.Status</td>
+                        <td class="text-center">
+                            <div class="dropdown">
+                                <button class="btn btn-create dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Actions
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("Details", "Discount", new { id = discount.Id })">Details</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Edit", "Discount", new { id = discount.Id })">Edit</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Delete", "Discount", new { id = discount.Id })">Delete</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

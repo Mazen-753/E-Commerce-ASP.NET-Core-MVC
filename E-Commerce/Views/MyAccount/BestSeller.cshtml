@@ -1,0 +1,207 @@
+﻿@model IEnumerable<Models.Product>
+@{
+    ViewData["Title"] = "Best Seller Product List";
+}
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .page-title {
+        color: var(--text-primary);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        margin-bottom: 40px;
+        text-align: center;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        display: block;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .products-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .product-card {
+        background-color: var(--bg-card);
+        border-radius: 16px;
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        color: var(--text-primary);
+    }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+    .product-image {
+        height: 250px;
+        object-fit: contain;
+        padding: 20px;
+        background-color: #000;
+        border-radius: 16px;
+        margin: 10px;
+    }
+
+    .card-body {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-title {
+        color: var(--text-primary) !important;
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .card-text {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        flex-grow: 1;
+    }
+
+    .price {
+        color: var(--gold) !important;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+
+    .stock-info {
+        color: var(--text-primary);
+        font-size: 0.9rem;
+    }
+
+    .rating-info {
+        color: var(--gold-soft);
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .best-seller-badge {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a !important;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 5px 15px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .details-btn {
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 50px;
+        padding: 10px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-decoration: none;
+        display: block;
+    }
+
+        .details-btn:hover {
+            background: var(--gold);
+            color: #0a0a0a;
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .col-md-6 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .product-card {
+            margin-bottom: 25px;
+        }
+    }
+</style>
+
+<div class="products-container">
+    <div class="text-center">
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+                    <img src="~/Images/@product.ImageUrl"
+                         class="product-image"
+                         alt="@product.Name">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">@product.Description</p>
+                        <div class="mt-auto">
+                            <p class="price">$@product.Price</p>
+                            <p class="stock-info">Stock: @product.Stock</p>
+                            <p class="rating-info">Rating: @product.Rating.ToString("0.0")/5.0</p>
+                            <span class="best-seller-badge">Best Seller</span>
+                            <a href="/Product/Details/@product.Id" class="details-btn">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.rating-info').forEach(rating => {
+        const ratingValue = parseFloat(rating.textContent.split(':')[1].split('/')[0].trim());
+        const stars = '★'.repeat(Math.floor(ratingValue)) + '☆'.repeat(5 - Math.floor(ratingValue));
+        rating.innerHTML = `Rating: <span style="color: #d4af37">${stars}</span> ${ratingValue}/5.0`;
+    });
+</script>

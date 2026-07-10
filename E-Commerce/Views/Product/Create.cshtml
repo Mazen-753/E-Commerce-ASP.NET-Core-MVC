@@ -1,0 +1,218 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+</div>
+
+<h2 class="text-center mb-4 text-title animated-heading">
+    <i class="bi bi-plus-circle me-2"></i>Add New Product
+</h2>
+
+<div class="container d-flex justify-content-center">
+    <div class="glowing-form animated-form w-100" style="max-width: 800px;">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="form-label">Product Name</label>
+                <input asp-for="Name" class="form-control dark-input text-white" placeholder="Enter product name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control dark-textarea" placeholder="Write details..." rows="4"></textarea>                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Price" class="form-label">Price</label>
+                <input asp-for="Price" class="form-control dark-input text-white" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Stock" class="form-label">Stock</label>
+                <input asp-for="Stock" class="form-control dark-input text-white" />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ImageUrl" class="form-label">Product Image</label>
+                <input asp-for="ImageUrl" type="file" class="form-control dark-input text-white" onchange="previewImage(event)" />
+                <img id="imagePreview" src="#" alt="Preview Image" class="img-fluid mt-2 rounded d-none" />
+            </div>
+
+            <div class="mb-3">
+                <label for="ProductsCategory" class="form-label">Category</label>
+                <select asp-for="CategoryId" class="form-select dark-input" asp-items="ViewBag.Categories">
+                    <option disabled selected>-- Select a Category --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-warning"></span>
+            </div>
+
+            <button type="submit" class="btn w-100 gradient-btn mt-3">
+                <i class="bi bi-check-circle me-2"></i>Create Product
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ===== CSS ===== -->
+<style>
+    :root {
+        --primary-color: #d4af37;
+        --blue-glow: rgba(212, 175, 55, 0.5);
+    }
+
+    body.dark-mode {
+        background-color: #0a0a0a;
+    }
+
+    body.light-mode {
+        background-color: #141414;
+    }
+
+    .dark-textarea {
+        background-color: #1e1e1e !important; /* خلفية داكنة */
+        color: #ffffff !important; /* نص أبيض */
+        border: 1px solid #444; /* حد رمادي غامق */
+        transition: border-color 0.3s ease;
+    }
+
+        /* عند التركيز (Focus) */
+        .dark-textarea:focus {
+            background-color: #1e1e1e !important; /* خلفية داكنة ثابتة */
+            color: #ffffff !important; /* نص أبيض */
+            border-color: #007bff; /* تغيير لون الحد عند الفوكس (اختياري) */
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        /* عند التمرير بالماوس (Hover) */
+        .dark-textarea:hover {
+            background-color: #1e1e1e !important; /* خلفية داكنة ثابتة */
+            color: #ffffff !important; /* نص أبيض */
+            border-color: #666;
+        }
+
+        /* لو عايز النص اللي يكتبه المستخدم يكون أبيض */
+        .dark-textarea::placeholder {
+            color: #aaaaaa; /* لون النص الافتراضي (placeholder) رمادي فاتح */
+            opacity: 1;
+        }
+    /* ===== Title Animation ===== */
+    .animated-heading {
+        animation: slideInDown 0.6s ease-in-out;
+        color: var(--primary-color);
+    }
+
+    @@keyframes slideInDown {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ===== Form Glow ===== */
+    .glowing-form {
+        background-color: #141414;
+        border-radius: 30px;
+        padding: 2rem;
+        animation: slideFadeIn 0.8s ease forwards;
+        border: 2px solid rgba(212, 175, 55, 0.2);
+        box-shadow: 0 0 30px var(--blue-glow);
+        transition: box-shadow 0.3s ease;
+    }
+
+        .glowing-form:hover {
+            box-shadow: 0 0 45px var(--blue-glow);
+        }
+
+    @@keyframes slideFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ===== Input Styles ===== */
+    .dark-input {
+        background-color: #1c1c1c;
+        color: #f1f1f1;
+        border: 1px solid #444;
+        border-radius: 10px;
+    }
+
+        .dark-input::placeholder {
+            color: #aaa;
+        }
+
+    body.light-mode .form-label,
+    body.light-mode .form-control::placeholder {
+        color: #222 !important;
+    }
+
+    body.dark-mode .form-label,
+    body.dark-mode .form-control::placeholder {
+        color: #ddd !important;
+    }
+
+    .gradient-btn {
+        background: linear-gradient(to right, #d4af37, #b8912a);
+        color: #0a0a0a;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        padding: 0.6rem 1.2rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+    #imagePreview {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        border: 1px solid #444;
+    }
+
+    .toggle-theme-btn {
+        font-size: 0.85rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 10px;
+    }
+</style>
+
+<!-- ===== Scripts ===== -->
+<script>
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const img = document.getElementById('imagePreview');
+            img.src = e.target.result;
+            img.classList.remove('d-none');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        document.body.classList.toggle("light-mode");
+    });
+</script>

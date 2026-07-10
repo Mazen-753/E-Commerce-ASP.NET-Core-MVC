@@ -1,0 +1,181 @@
+﻿@model Order
+@{
+    ViewBag.Title = "Create Order";
+}
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .order-container {
+        max-width: 650px;
+        margin: 2rem auto;
+    }
+
+    .order-title {
+        color: var(--text-primary);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        font-weight: 700;
+        margin-bottom: 2rem;
+        text-align: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        display: block;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .order-form {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+        transition: all 0.3s ease;
+    }
+
+        .order-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+        }
+
+    .form-label {
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .form-control:focus {
+            background-color: var(--bg-elevated);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.2);
+            color: var(--text-primary);
+        }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .btn {
+        border-radius: 50px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+    .btn-secondary {
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+    }
+
+        .btn-secondary:hover {
+            background-color: #2a2a2a;
+            transform: translateY(-3px);
+        }
+
+    .text-danger {
+        color: #ff6b6b !important;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .order-form {
+            padding: 1.5rem;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="order-container">
+    <h1 class="order-title">@ViewBag.Title</h1>
+
+    <form asp-action="Create" method="post" class="order-form">
+        <input type="hidden" asp-for="UserId" />
+
+        <div class="form-group mb-4">
+            <label asp-for="TotalAmount" class="form-label">Total Amount</label>
+            <input asp-for="TotalAmount" class="form-control" placeholder="Enter total amount" />
+            <span asp-validation-for="TotalAmount" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label asp-for="ShippingAddress" class="form-label">Shipping Address</label>
+            <textarea asp-for="ShippingAddress" rows="4" class="form-control" placeholder="Enter shipping address"></textarea>
+            <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+        </div>
+
+        <div class="action-buttons">
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a href="@Url.Action("Index", "Order")" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>

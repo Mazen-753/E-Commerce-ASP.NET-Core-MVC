@@ -1,0 +1,533 @@
+﻿@model Product
+@{
+    var userId = ViewBag.UserId;
+    var reviews = ViewBag.Reviews as List<Models.Review>;
+    var stock = (int)ViewBag.Stock;
+    var hasPurchased = ViewBag.HasPurchased as bool? ?? false;
+}
+
+<!-- Premium CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+<style>
+    :root {
+        --space-dark: #0a0a0a;
+        --space-darker: #050505;
+        --neon-blue: #d4af37;
+        --neon-purple: #e8c766;
+        --electric-blue: #d4af37;
+        --star-yellow: #ffd700; /* اللون الذهبي للنجوم */
+        --text-glowing: rgba(255, 255, 255, 0.9);
+        --card-bg: rgba(20, 20, 20, 0.7);
+        --card-border: rgba(212, 175, 55, 0.3);
+    }
+
+    body {
+        background: radial-gradient(ellipse at bottom, var(--space-dark) 0%, var(--space-darker) 100%);
+        color: var(--text-glowing);
+        font-family: 'Orbitron', 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .text-primary {
+        color: var(--neon-blue) !important;
+    }
+
+    .border-primary {
+        border-color: var(--neon-blue) !important;
+    }
+
+    /* Cosmic Background Elements */
+    .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 120%;
+        z-index: -1;
+        background: transparent;
+    }
+
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @@keyframes twinkle {
+        0%, 100% {
+            opacity: 0.2;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+
+    /* Main Product Card - Holographic Effect */
+    .holo-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient( to bottom right, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0) 50%, rgba(212, 175, 55, 0.1) 70%, rgba(212, 175, 55, 0) 100% );
+            transform: rotate(30deg);
+            animation: holo-glow 6s infinite linear;
+        }
+
+        .holo-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+    @@keyframes holo-glow {
+        0% {
+            transform: rotate(30deg) translate(-30%, -30%);
+        }
+
+        100% {
+            transform: rotate(30deg) translate(30%, 30%);
+        }
+    }
+
+    /* Product Image - Floating Hologram Effect */
+    .hologram-container {
+        perspective: 1000px;
+        position: relative;
+    }
+
+    .hologram-img {
+        border-radius: 15px;
+        border: 2px solid var(--neon-blue);
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.2);
+        transform-style: preserve-3d;
+        animation: float-hologram 8s ease-in-out infinite;
+        transition: all 0.5s ease;
+    }
+
+    @@keyframes float-hologram {
+        0%, 100% {
+            transform: translateY(0) rotateX(0) rotateY(0);
+        }
+
+        25% {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+        }
+
+        50% {
+            transform: translateY(0) rotateX(0) rotateY(10deg);
+        }
+
+        75% {
+            transform: translateY(-10px) rotateX(-5deg) rotateY(5deg);
+        }
+    }
+
+    /* Neon Text Effects */
+    .neon-text {
+        text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--electric-blue);
+        animation: neon-pulse 2s infinite alternate;
+    }
+
+    @@keyframes neon-pulse {
+        from {
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--electric-blue);
+        }
+
+        to {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue), 0 0 50px var(--electric-blue);
+        }
+    }
+
+    /* Price Tag - Animated Gradient */
+    .price-tag {
+        background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 800;
+        display: inline-block;
+        animation: gradient-shift 3s ease infinite;
+        background-size: 200% 200%;
+    }
+
+    @@keyframes gradient-shift {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Rating Stars - Pulsing (النجوم الذهبية فقط) */
+    .rating-stars {
+        display: inline-flex;
+    }
+
+        .rating-stars .fas.fa-star,
+        .rating-stars .far.fa-star {
+            color: var(--star-yellow); /* اللون الذهبي */
+            text-shadow: 0 0 5px gold, 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: star-pulse 2s infinite;
+            animation-delay: calc(var(--order) * 0.2s);
+        }
+
+    @@keyframes star-pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.8;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+    }
+
+    /* Add to Cart Button - Cyberpunk Style */
+    .cyber-btn {
+        position: relative;
+        background: transparent;
+        color: var(--neon-blue);
+        border: 2px solid var(--neon-blue);
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        overflow: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 0 10px var(--neon-blue), inset 0 0 5px var(--neon-blue);
+    }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-btn:hover {
+            color: var(--space-dark);
+            box-shadow: 0 0 20px var(--neon-blue), inset 0 0 10px var(--neon-blue);
+        }
+
+            .cyber-btn:hover::before {
+                left: 100%;
+            }
+
+    /* Review Cards - Glowing Border */
+    .review-card {
+        background: rgba(20, 25, 45, 0.7);
+        border: 1px solid var(--neon-purple);
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+
+        .review-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            z-index: -1;
+            border-radius: 16px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+            .review-card:hover::after {
+                opacity: 1;
+                animation: border-glow 1.5s linear infinite;
+            }
+
+    @@keyframes border-glow {
+        0% {
+            filter: blur(5px);
+            opacity: 0.7;
+        }
+
+        50% {
+            filter: blur(7px);
+            opacity: 1;
+        }
+
+        100% {
+            filter: blur(5px);
+            opacity: 0.7;
+        }
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .hologram-img {
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        .holo-card {
+            border-radius: 15px;
+        }
+    }
+</style>
+
+<!-- Animated Star Background -->
+<div class="stars" id="stars"></div>
+
+<div class="container py-5">
+    <!-- Premium Product Card -->
+    <div class="row holo-card shadow-lg p-4 mb-5" data-aos="fade-up" data-aos-duration="1000">
+        <!-- Holographic Product Image -->
+        <div class="col-md-5 mb-4 text-center hologram-container">
+            <div data-aos="zoom-in" data-aos-delay="300">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="/Images/@Model.ImageUrl" alt="@Model.Name"
+                         class="img-fluid hologram-img" />
+                }
+                else
+                {
+                    <img src="/Images/placeholder.jpg" alt="No image"
+                         class="img-fluid hologram-img" />
+                }
+            </div>
+        </div>
+
+        <!-- Product Details with Animations -->
+        <div class="col-md-7" data-aos="fade-left" data-aos-delay="500">
+            <h2 class="fw-bold neon-text mb-3">@Model.Name</h2>
+            <p class=" mb-4 text-white" data-aos="fade-up" data-aos-delay="700">@Model.Description</p>
+
+            <div class="d-flex align-items-center mb-3" data-aos="fade-right" data-aos-delay="900">
+                <strong class="me-2">Price:</strong>
+                <span class="price-tag fs-3"><span> ج.م</span>@Model.Price</span>
+            </div>
+            <div class="d-flex align-items-center mb-3" data-aos="fade-left" data-aos-delay="1100">
+                <strong class="me-2">Stock:</strong>
+                @if (Model.Stock > 0)
+                {
+                    <span class="badge bg-success bg-opacity-25 border border-success px-3 py-2 rounded-pill pulse">
+                        <i class="fas fa-check-circle me-1"></i> In Stock (@Model.Stock)
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-danger bg-opacity-25 border border-danger px-3 py-2 rounded-pill shake">
+                        <i class="fas fa-times-circle me-1"></i> Out of Stock
+                    </span>
+                }
+            </div>
+            <div class="mb-4" data-aos="fade-up" data-aos-delay="1300">
+                <strong class="me-2">Rating:</strong>
+                <span class="rating-stars">
+                    @{
+                        int fullStars = (int)Math.Floor(Model.Rating);
+                        bool hasHalfStar = (Model.Rating - fullStars) >= 0.5;
+                    }
+
+                    @for (var i = 0; i < fullStars; i++)
+                    {
+                        <i class="fas fa-star" style="--order:@i;"></i> <!-- نجمة كاملة -->
+                    }
+
+                    @if (hasHalfStar)
+                    {
+                        <i class="fas fa-star-half-alt" style="--order:@fullStars;"></i> <!-- نص نجمة -->
+                    }
+
+                    @for (var i = fullStars + (hasHalfStar ? 1 : 0); i < 5; i++)
+                    {
+                        <i class="far fa-star" style="--order:@i;"></i> <!-- نجمة فاضية -->
+                    }
+
+                    <span class="ms-2 text-light">(@Model.Rating.ToString("0.0"))</span>
+                </span>
+            </div>
+            
+
+            <!-- Add to Cart Form with Cyberpunk Button -->
+            <div data-aos="zoom-in" data-aos-delay="1500">
+                <form action="/Cart/AddToCart" method="post" class="mt-4">
+                    <input type="hidden" name="ProductId" value="@Model.Id" />
+                    <div class="input-group mb-3">
+                        <input type="number" name="Count"
+                               class="form-control bg-dark text-light border border-primary rounded-start-pill"
+                               placeholder="Quantity" min="1" max="@stock" required />
+                        <button type="submit" class="btn cyber-btn rounded-end-pill">
+                            <i class="fas fa-cart-plus me-2"></i> Add to Cart
+                        </button>
+                    </div>
+                    <small class="text-white">Max available: @stock</small>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Holographic Reviews Section -->
+    <div class="holo-card shadow-lg p-4" data-aos="fade-up" data-aos-delay="200">
+        <h4 class="mb-4 neon-text">
+            <i class="fas fa-comments me-2"></i> Customer Reviews
+        </h4>
+
+        @if (reviews != null && reviews.Any())
+        {
+            foreach (var review in reviews)
+            {
+                <div class="mb-4 p-4 review-card" data-aos="flip-up">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0 text-light">
+                            <i class="fas fa-user-astronaut me-2 text-primary"></i>@review.User.UserName
+                        </h5>
+                        <div class="rating-stars">
+                            @for (var i = 0; i < review.Rating; i++)
+                            {
+                                <i class="fas fa-star" style="--order: @i;"></i>
+                            }
+                            @for (var i = review.Rating; i < 5; i++)
+                            {
+                                <i class="far fa-star" style="--order: @i;"></i>
+                            }
+                        </div>
+                    </div>
+                    <p class="text-light mb-2">@review.Comment</p>
+                    <small class="text-muted">
+                        <i class="far fa-clock me-1"></i> Posted on: @review.CreatedAt.ToShortDateString()
+                    </small>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-dark text-center" data-aos="zoom-in">
+                <i class="fas fa-info-circle me-2"></i> No reviews yet. Be the first to write one!
+            </div>
+        }
+
+        <!-- Add Review Button -->
+        @if (userId != null && hasPurchased)
+        {
+            <div class="text-center mt-4" data-aos="zoom-in">
+                <a href="@Url.Action("Create", "Review", new { productId = Model.Id, userId = userId })"
+                   class="btn cyber-btn">
+                    <i class="fas fa-pen-fancy me-2"></i> Write a Review
+                </a>
+            </div>
+        }
+        else if (userId != null)
+        {
+            <div class="alert alert-info mt-3" data-aos="zoom-in">
+                <i class="fas fa-lock me-2"></i> You can only review products you have purchased.
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-secondary mt-3" data-aos="zoom-in">
+                <i class="fas fa-user-lock me-2"></i> Please log in to write a review.
+            </div>
+        }
+    </div>
+</div>
+
+<!-- JavaScript Libraries -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+
+<script>
+    // Initialize AOS animations
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out-quad',
+        once: true
+    });
+
+    // Create animated star background
+    document.addEventListener("DOMContentLoaded", function() {
+        const starsContainer = document.getElementById('stars');
+        const starCount = 200;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+
+            // Random properties
+            const size = Math.random() * 3;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const duration = 2 + Math.random() * 5;
+            const delay = Math.random() * 5;
+
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${posX}%`;
+            star.style.top = `${posY}%`;
+            star.style.setProperty('--duration', `${duration}s`);
+            star.style.animationDelay = `${delay}s`;
+
+            starsContainer.appendChild(star);
+        }
+
+        // Animate price tag with GSAP
+        gsap.to(".price-tag", {
+            duration: 3,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            textShadow: "0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 30px var(--electric-blue)"
+        });
+
+        // Add hover effect to hologram image
+        const hologramImg = document.querySelector('.hologram-img');
+        if (hologramImg) {
+            hologramImg.addEventListener('mouseenter', () => {
+                gsap.to(hologramImg, {
+                    duration: 0.5,
+                    boxShadow: "0 0 40px rgba(212, 175, 55, 0.5), 0 0 80px rgba(212, 175, 55, 0.3)"
+                });
+            });
+
+            hologramImg.addEventListener('mouseleave', () => {
+                gsap.to(hologramImg, {
+                    duration: 0.5,
+                    boxShadow: "0 0 30px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.2)"
+                });
+            });
+        }
+    });
+</script>

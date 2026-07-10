@@ -1,0 +1,433 @@
+﻿@{
+    ViewData["Title"] = "Sales Statistics";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        :root {
+            --space-dark: #0a0a0a;
+            --space-darker: #050505;
+            --neon-blue: #d4af37;
+            --neon-purple: #e8c766;
+            --electric-blue: #d4af37;
+            --text-glowing: rgba(255, 255, 255, 0.9);
+            --card-bg: rgba(20, 20, 20, 0.7);
+            --card-border: rgba(212, 175, 55, 0.3);
+        }
+
+        body {
+            background: radial-gradient(ellipse at bottom, var(--space-dark) 0%, var(--space-darker) 100%);
+            color: var(--text-glowing);
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            z-index: -1;
+            background: transparent;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @@keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Stat Cards - Holographic Effect */
+        .holo-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .holo-card::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient( to bottom right, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0) 50%, rgba(212, 175, 55, 0.1) 70%, rgba(212, 175, 55, 0) 100% );
+                transform: rotate(30deg);
+                animation: holo-glow 6s infinite linear;
+            }
+
+            .holo-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 50px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(212, 175, 55, 0.2);
+            }
+
+        @@keyframes holo-glow {
+            0% {
+                transform: rotate(30deg) translate(-30%, -30%);
+            }
+
+            100% {
+                transform: rotate(30deg) translate(30%, 30%);
+            }
+        }
+
+        /* Card Content */
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            object-fit: contain;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+        }
+
+            .stat-icon:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient-shift 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @@keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .more-info-link {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .more-info-link:hover {
+                color: white;
+                text-shadow: 0 0 10px var(--neon-blue);
+            }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .chart-title {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        /* Dollar Icon Styling */
+        .dollar-icon {
+            font-size: 3rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .holo-card {
+                margin-bottom: 20px;
+                height: 200px;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 1rem;
+            }
+
+            .dollar-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Star Background -->
+    <div class="stars" id="stars"></div>
+
+    <div class="container py-5">
+        <h1 class="text-center mb-5" style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">
+            <i class="bi bi-graph-up-arrow"></i> Sales Dashboard
+        </h1>
+
+        <div class="row">
+            <!-- Orders Card -->
+            <div class="col-md-3 mb-4 animate__animated animate__fadeInLeft">
+                <div class="holo-card p-4 d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-value">@ViewBag.TotalOrdersNo</div>
+                            <div class="stat-label">New Orders</div>
+                        </div>
+                        <i class="bi bi-cart4 dollar-icon"></i>
+                    </div>
+                    <a href="/Order/Index" class="more-info-link">
+                        More Info <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sales Card -->
+            <div class="col-md-3 mb-4 animate__animated animate__fadeInLeft animate__delay-1s">
+                <div class="holo-card p-4 d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-value">@ViewBag.TotalSales</div>
+                            <div class="stat-label">Total Sales</div>
+                        </div>
+                        <i class="bi bi-currency-dollar dollar-icon"></i>
+                    </div>
+                    <a href="/Order/Index" class="more-info-link">
+                        More Info <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Users Card -->
+            <div class="col-md-3 mb-4 animate__animated animate__fadeInRight animate__delay-1s">
+                <div class="holo-card p-4 d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-value">@ViewBag.Users</div>
+                            <div class="stat-label">Registered Users</div>
+                        </div>
+                        <i class="bi bi-people-fill dollar-icon"></i>
+                    </div>
+                    <a href="/User/Index" class="more-info-link">
+                        More Info <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Payments Card -->
+            <div class="col-md-3 mb-4 animate__animated animate__fadeInRight">
+                <div class="holo-card p-4 d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-value">@ViewBag.TotalPayment</div>
+                            <div class="stat-label">Total Payments</div>
+                        </div>
+                        <i class="bi bi-cash-stack dollar-icon"></i>
+                    </div>
+                    <a href="/Payment/index" class="more-info-link">
+                        More Info <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Chart -->
+        <div class="chart-container animate__animated animate__fadeInUp animate__delay-2s">
+            <h5 class="chart-title"><i class="bi bi-bar-chart-line"></i> Sales Growth (Last 6 Months)</h5>
+            <canvas id="salesChart" style="height: 300px; width: 100%;"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+
+    <script>
+        // Create animated star background
+        document.addEventListener("DOMContentLoaded", function() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+
+                // Random properties
+                const size = Math.random() * 3;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = 2 + Math.random() * 5;
+                const delay = Math.random() * 5;
+
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.setProperty('--duration', `${duration}s`);
+                star.style.animationDelay = `${delay}s`;
+
+                starsContainer.appendChild(star);
+            }
+
+            // Animate cards on hover
+            const cards = document.querySelectorAll('.holo-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, {
+                        duration: 0.3,
+                        boxShadow: '0 20px 50px rgba(212, 175, 55, 0.6)',
+                        y: -10
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        duration: 0.3,
+                        boxShadow: '0 0 30px rgba(212, 175, 55, 0.2)',
+                        y: 0
+                    });
+                });
+            });
+        });
+
+        // Sales Chart
+        var ctx = document.getElementById('salesChart').getContext('2d');
+        var salesChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.SalesMonths)),
+                datasets: [{
+                    label: 'Sales Growth',
+                    data: @Html.Raw(Json.Serialize(ViewBag.SalesAmounts)),
+                    fill: true,
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    borderColor: 'rgba(212, 175, 55, 1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    pointBackgroundColor: 'rgba(212, 175, 55, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: 'rgba(212, 175, 55, 1)',
+                    pointHoverBorderColor: '#fff',
+                    pointHitRadius: 10,
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'rgba(255, 255, 255, 0.8)',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(20, 20, 20, 0.9)',
+                        titleColor: 'rgba(212, 175, 55, 1)',
+                        bodyColor: 'rgba(255, 255, 255, 0.8)',
+                        borderColor: 'rgba(212, 175, 55, 0.5)',
+                        borderWidth: 1,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return '$' + context.parsed.y;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)',
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

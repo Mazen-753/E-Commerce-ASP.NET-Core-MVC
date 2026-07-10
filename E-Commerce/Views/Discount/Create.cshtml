@@ -1,0 +1,165 @@
+﻿@model Discount
+
+@{
+    ViewData["Title"] = "Create Discount";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        font-family: 'Segoe UI', sans-serif;
+        color: var(--text-primary);
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        background-color: var(--bg-card);
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border-subtle);
+        margin: 60px auto;
+        max-width: 700px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+        .container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h1 {
+        color: var(--gold-soft);
+        font-size: 36px;
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+        color: var(--text-muted);
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+            outline: none;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+    .btn-custom {
+        border-radius: 30px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        transform: scale(1);
+    }
+
+        .btn-custom:active {
+            transform: scale(0.96);
+        }
+
+    .btn-success {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+        border: none;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+        .btn-success:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            color: #0a0a0a;
+        }
+
+    .btn-secondary {
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+        margin-top: 20px;
+    }
+
+        .btn-secondary:hover {
+            background-color: #242424;
+            color: var(--gold-soft);
+        }
+</style>
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label for="Name" class="form-label">Discount Name</label>
+            <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" required />
+        </div>
+        <div class="form-group">
+            <label for="DiscountRate" class="form-label">Discount Rate (%)</label>
+            <input type="number" class="form-control" id="DiscountRate" name="DiscountRate" value="@Model.DiscountRate" required min="0" max="100" />
+        </div>
+        <div class="form-group">
+            <label for="StartDate" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="StartDate" name="StartDate" value="@Model.StartDate.ToString("yyyy-MM-dd")" required min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="form-group">
+            <label for="EndDate" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="EndDate" name="EndDate" value="@Model.EndDate.ToString("yyyy-MM-dd")" required min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="form-group">
+            <label for="CouponCounter" class="form-label">Coupon Counter</label>
+            <input type="number" class="form-control" id="CouponCounter" name="CouponCounter" value="@Model.CouponCounter" required min="1" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Create Discount</button>
+    </form>
+
+    <!-- Back to List Button -->
+    <a href="@Url.Action("Index", "Discount")" class="btn btn-secondary">Back to List</a>
+</div>

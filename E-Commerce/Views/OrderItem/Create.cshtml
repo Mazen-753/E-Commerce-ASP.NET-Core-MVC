@@ -1,0 +1,279 @@
+﻿@model OrderItem
+@{
+    ViewData["Title"] = "Create Order Item";
+}
+
+<style>
+    :root {
+        --primary-color: #d4af37;
+        --primary-glow: rgba(212, 175, 55, 0.6);
+        --success-color: #d4af37;
+        --success-glow: rgba(212, 175, 55, 0.4);
+        --dark-bg: #0a0a0a;
+        --card-bg: #141414;
+        --text-light: #f2f2f2;
+        --text-muted: #9a9a9a;
+        --border-color: #d4af37;
+    }
+
+    body {
+        background-color: var(--dark-bg);
+        color: var(--text-light);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .create-container {
+        background-color: var(--card-bg);
+        border-radius: 16px;
+        padding: 2rem;
+        margin: 2rem auto;
+        max-width: 600px;
+        box-shadow: 0 0 25px var(--primary-glow);
+        border: 1px solid var(--border-color);
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .create-title {
+        color: var(--success-color);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .form-label {
+        color: var(--success-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+        transition: all 0.3s ease;
+    }
+
+    .form-group:hover .form-label {
+        transform: translateX(5px);
+        text-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+    }
+
+    .form-control {
+        background-color: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        color: var(--text-light);
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .form-control:focus {
+            background-color: #2a2a2a;
+            border-color: var(--success-color);
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            color: var(--text-light);
+            transform: scale(1.02);
+        }
+
+        .form-control[readonly] {
+            background-color: #1c1c1c;
+            color: var(--text-muted);
+            border-color: #2a2a2a;
+        }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn {
+        border-radius: 50px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        min-width: 120px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-success {
+        background-color: var(--success-color);
+        color: #0a0a0a;
+    }
+
+        .btn-success:hover {
+            background-color: #b8912a;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px var(--success-glow);
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+    .text-danger {
+        color: #ff6b6b !important;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+        animation: shake 0.5s ease-in-out;
+    }
+
+    /* Animations */
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes shake {
+        0%, 100% {
+            transform: translateX(0);
+        }
+
+        20%, 60% {
+            transform: translateX(-5px);
+        }
+
+        40%, 80% {
+            transform: translateX(5px);
+        }
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .create-container {
+            padding: 1.5rem;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="create-container">
+    <h1 class="create-title">@ViewData["Title"]</h1>
+
+    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+        <div class="form-group mb-4">
+            <label asp-for="OrderId" class="form-label">Order Id</label>
+            <select asp-for="OrderId" class="form-control" required>
+                <option value="">-- Select an Order --</option>
+                @foreach (var order in ViewBag.Orders)
+                {
+                    <option value="@order.Id">@order.Id</option>
+                }
+            </select>
+            <span asp-validation-for="OrderId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label asp-for="ProductId" class="form-label">Product</label>
+            <select asp-for="ProductId" class="form-control" id="ProductId" onchange="updatePrice()" required>
+                <option value="">-- Select a Product --</option>
+                @foreach (var product in ViewBag.Product)
+                {
+                    <option value="@product.Id" data-price="@product.Price">@product.Name</option>
+                }
+            </select>
+            <span asp-validation-for="ProductId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label asp-for="Quantity" class="form-label">Quantity</label>
+            <input asp-for="Quantity" type="number" class="form-control" required min="1" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label asp-for="UnitPrice" class="form-label">Unit Price</label>
+            <input asp-for="UnitPrice" class="form-control" id="UnitPrice" readonly />
+            <span asp-validation-for="UnitPrice" class="text-danger"></span>
+        </div>
+
+        <div class="action-buttons">
+            <button type="submit" class="btn btn-success">Save</button>
+            <a href="/OrderItem" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function updatePrice() {
+            const productDropdown = document.getElementById("ProductId");
+            const selectedOption = productDropdown.options[productDropdown.selectedIndex];
+            const price = selectedOption.getAttribute("data-price");
+
+            document.getElementById("UnitPrice").value = price || "";
+
+            // Add visual feedback
+            if (price) {
+                const unitPriceField = document.getElementById("UnitPrice");
+                unitPriceField.style.color = "#d4af37";
+                unitPriceField.style.fontWeight = "bold";
+                setTimeout(() => {
+                    unitPriceField.style.color = "";
+                    unitPriceField.style.fontWeight = "";
+                }, 1000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.needs-validation');
+
+            form.addEventListener('submit', function(e) {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+
+            // Add input animations
+            const inputs = document.querySelectorAll('.form-control:not([readonly])');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'scale(1.01)';
+                });
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+}

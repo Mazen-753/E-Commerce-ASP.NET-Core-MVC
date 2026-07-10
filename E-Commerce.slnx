@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DataAccess/DataAccess.csproj" />
+  <Project Path="E-Commerce/E-Commerce.csproj" />
+  <Project Path="Models/Models.csproj" />
+  <Project Path="Utility/Utility.csproj" Id="60df8379-ad8b-4d1d-a9d1-8c2ef181d4b2" />
+</Solution>

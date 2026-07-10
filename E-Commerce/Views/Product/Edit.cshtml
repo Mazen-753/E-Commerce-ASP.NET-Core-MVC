@@ -1,0 +1,433 @@
+﻿@model Product
+
+<!-- Premium CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+<style>
+    :root {
+        --space-dark: #0a0a0a;
+        --space-darker: #050505;
+        --neon-blue: #d4af37;
+        --neon-purple: #e8c766;
+        --electric-blue: #d4af37;
+        --star-yellow: #ffd700;
+        --text-glowing: rgba(255, 255, 255, 0.9);
+        --card-bg: rgba(20, 20, 20, 0.7);
+        --card-border: rgba(212, 175, 55, 0.3);
+    }
+
+    body {
+        background: radial-gradient(ellipse at bottom, var(--space-dark) 0%, var(--space-darker) 100%);
+        color: var(--text-glowing);
+        font-family: 'Orbitron', 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* Cosmic Background Elements */
+    .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 120%;
+        z-index: -1;
+        background: transparent;
+    }
+
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @@keyframes twinkle {
+        0%, 100% {
+            opacity: 0.2;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+
+    /* Holographic Form Card */
+    .holo-form-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        max-width: 700px;
+        margin: 2rem auto;
+        padding: 2rem;
+    }
+
+        .holo-form-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient( to bottom right, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0) 50%, rgba(212, 175, 55, 0.1) 70%, rgba(212, 175, 55, 0) 100% );
+            transform: rotate(30deg);
+            animation: holo-glow 6s infinite linear;
+        }
+
+        .holo-form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+    @@keyframes holo-glow {
+        0% {
+            transform: rotate(30deg) translate(-30%, -30%);
+        }
+
+        100% {
+            transform: rotate(30deg) translate(30%, 30%);
+        }
+    }
+
+    /* Form Elements Styling */
+    .holo-form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .holo-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--neon-blue);
+        text-shadow: 0 0 5px var(--neon-blue);
+    }
+
+    .holo-input {
+        width: 100%;
+        padding: 0.75rem;
+        background: rgba(10, 15, 30, 0.7);
+        border: 1px solid var(--neon-purple);
+        border-radius: 10px;
+        color: var(--text-glowing);
+        font-family: 'Orbitron', sans-serif;
+        transition: all 0.3s ease;
+    }
+
+        .holo-input:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+    .holo-textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    /* Image Preview */
+    .holo-image-preview {
+        margin-top: 1rem;
+        border-radius: 15px;
+        border: 2px solid var(--neon-blue);
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        max-width: 100%;
+        max-height: 300px;
+        display: block;
+        transition: all 0.3s ease;
+    }
+
+        .holo-image-preview:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+    /* Submit Button */
+    .holo-submit-btn {
+        background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+        border: none;
+        color: var(--space-dark);
+        font-weight: bold;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+        width: 100%;
+        margin-top: 1rem;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    }
+
+        .holo-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+        }
+
+        .holo-submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.2), transparent );
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .holo-submit-btn:hover::after {
+            transform: translateX(100%);
+        }
+
+    /* Title Styling */
+    .holo-title {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--neon-blue);
+        text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--electric-blue);
+        animation: neon-pulse 2s infinite alternate;
+        font-size: 2.2rem;
+        position: relative;
+    }
+
+    @@keyframes neon-pulse {
+        from {
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--electric-blue);
+        }
+
+        to {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue), 0 0 50px var(--electric-blue);
+        }
+    }
+
+    /* Validation Messages */
+    .text-danger {
+        color: #ff6b6b !important;
+        text-shadow: 0 0 5px #ff0000;
+        margin-top: 0.5rem;
+        display: block;
+        font-size: 0.85rem;
+    }
+
+    /* Select Dropdown Styling */
+    .holo-select {
+        appearance: none;
+        background: rgba(10, 15, 30, 0.7) url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e") no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1.5rem;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .holo-form-card {
+            padding: 1.5rem;
+            margin: 1rem;
+        }
+
+        .holo-title {
+            font-size: 1.8rem;
+        }
+    }
+</style>
+
+<!-- Animated Star Background -->
+<div class="stars" id="stars"></div>
+
+<div class="container py-4">
+    <form asp-action="Edit" enctype="multipart/form-data" class="holo-form-card" data-aos="fade-up">
+        @Html.HiddenFor(model => model.Id)
+
+        <h2 class="holo-title">Edit Product</h2>
+
+        <!-- Name Field -->
+        <div class="holo-form-group">
+            <label asp-for="Name" class="holo-label"></label>
+            <input asp-for="Name" class="holo-input" placeholder="Enter product name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <!-- Description Field -->
+        <div class="holo-form-group">
+            <label asp-for="Description" class="holo-label"></label>
+            <textarea asp-for="Description" class="holo-input holo-textarea" placeholder="Enter product description"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <!-- Price Field -->
+            <div class="col-md-6 holo-form-group">
+                <label asp-for="Price" class="holo-label"></label>
+                <input asp-for="Price" class="holo-input" placeholder="0.00" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <!-- Stock Field -->
+            <div class="col-md-6 holo-form-group">
+                <label asp-for="Stock" class="holo-label"></label>
+                <input asp-for="Stock" type="number" min="0" class="holo-input" placeholder="0" />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Image Upload Field -->
+        <div class="holo-form-group">
+            <label for="ProductsImgUrl" class="holo-label">Product Image</label>
+            <input type="file" class="holo-input" id="ProductsImgUrl" name="ImageUrl" onchange="previewImage(event)">
+            <img id="imagePreview" class="holo-image-preview"
+                 src="~/images/@(string.IsNullOrEmpty(Model.ImageUrl) ? "default-placeholder.png" : Model.ImageUrl)"
+                 alt="Product Image Preview">
+        </div>
+
+        <!-- Category Field -->
+        <div class="holo-form-group">
+            <label for="ProductsCategory" class="holo-label">Product Category</label>
+            <select class="holo-input holo-select" name="CategoryId">
+                @foreach (var item in ViewBag.categories)
+                {
+                    if (item.Id == Model.CategoryId)
+                    {
+                        <option value="@item.Id" selected>@item.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="holo-submit-btn">
+            <i class="fas fa-sync-alt me-2"></i> Update Product
+        </button>
+    </form>
+</div>
+
+<!-- JavaScript Libraries -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+
+<script>
+    // Initialize AOS animations
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out-quad',
+        once: true
+    });
+
+    // Create animated star background
+    document.addEventListener("DOMContentLoaded", function() {
+        const starsContainer = document.getElementById('stars');
+        const starCount = 200;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+
+            // Random properties
+            const size = Math.random() * 3;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const duration = 2 + Math.random() * 5;
+            const delay = Math.random() * 5;
+
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${posX}%`;
+            star.style.top = `${posY}%`;
+            star.style.setProperty('--duration', `${duration}s`);
+            star.style.animationDelay = `${delay}s`;
+
+            starsContainer.appendChild(star);
+        }
+
+        // Add hover effect to form inputs
+        const inputs = document.querySelectorAll('.holo-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                gsap.to(input, {
+                    duration: 0.3,
+                    boxShadow: '0 0 15px var(--neon-blue)',
+                    ease: 'power2.out'
+                });
+            });
+
+            input.addEventListener('blur', () => {
+                gsap.to(input, {
+                    duration: 0.3,
+                    boxShadow: 'none',
+                    ease: 'power2.out'
+                });
+            });
+        });
+    });
+
+    // Image preview function
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function() {
+            var output = document.getElementById('imagePreview');
+            output.src = reader.result;
+
+            // Add animation to new image
+            gsap.fromTo(output,
+                { opacity: 0, scale: 0.9 },
+                { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }
+            );
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    // Validate Stock input (must be >= 0)
+    document.querySelector('form').addEventListener('submit', function(event) {
+        const stockInput = document.querySelector('input[name="Stock"]');
+        const stockValue = parseInt(stockInput.value);
+
+        if (stockValue < 0) {
+            event.preventDefault(); // منع إرسال النموذج
+
+            // رسالة خطأ
+            const errorElement = document.createElement('div');
+            errorElement.className = 'text-danger';
+            errorElement.textContent = 'Stock must be greater than or equal to 0';
+
+            // إضافة رسالة الخطأ إذا لم تكن موجودة
+            if (!stockInput.nextElementSibling.classList.contains('text-danger')) {
+                stockInput.insertAdjacentElement('afterend', errorElement);
+            }
+
+            // تأثير مرئي للإشارة إلى الخطأ
+            gsap.to(stockInput, {
+                duration: 0.3,
+                boxShadow: '0 0 15px #ff0000',
+                ease: 'power2.out',
+                yoyo: true,
+                repeat: 2
+            });
+
+            stockInput.focus();
+        }
+    });
+
+    // Validate Stock while typing
+    document.querySelector('input[name="Stock"]').addEventListener('input', function(e) {
+        if (parseInt(this.value) < 0) {
+            this.setCustomValidity('Stock must be greater than or equal to 0');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+</script>

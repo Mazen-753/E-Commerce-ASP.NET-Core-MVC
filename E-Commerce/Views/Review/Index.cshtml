@@ -1,0 +1,217 @@
+﻿@model IEnumerable<Models.Review>
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<style>
+    :root {
+        --primary-color: #d4af37;
+        --primary-glow: rgba(212, 175, 55, 0.6);
+        --info-color: #d4af37;
+        --info-glow: rgba(212, 175, 55, 0.4);
+        --dark-bg: #0a0a0a;
+        --card-bg: #141414;
+        --text-light: #f2f2f2;
+        --text-muted: #9a9a9a;
+        --border-color: #d4af37;
+        --hover-bg: rgba(212, 175, 55, 0.1);
+    }
+
+    body {
+        background-color: var(--dark-bg);
+        color: var(--text-light);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .reviews-container {
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .reviews-title {
+        color: #d4af37;
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        font-weight: 700;
+        margin-bottom: 2rem;
+        text-align: center;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .review-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        height: 100%;
+    }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--primary-glow);
+            border-color: #d4af37;
+        }
+
+    .card-title {
+        color: #d4af37;
+        font-weight: 600;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .card-text {
+        margin-bottom: 0.8rem;
+    }
+
+        .card-text strong {
+            color: #e8c766;
+        }
+
+    .btn-info {
+        background-color: rgba(212, 175, 55, 0.2);
+        color: var(--info-color);
+        border: 1px solid var(--info-color);
+        transition: all 0.3s ease;
+    }
+
+        .btn-info:hover {
+            background-color: var(--info-color);
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--info-glow);
+        }
+
+    .no-reviews-message {
+        text-align: center;
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        background-color: rgba(220, 53, 69, 0.1);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        padding: 2rem;
+        border-radius: 12px;
+        animation: pulse 2s infinite;
+    }
+
+    /* Animations */
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@keyframes pulse {
+        0% {
+            opacity: 0.8;
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0.8;
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Rating stars */
+    .rating-stars {
+        color: #d4af37;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .reviews-container {
+            padding: 1rem;
+        }
+
+        .review-card {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="reviews-container">
+    <h1 class="reviews-title">@ViewData["Title"]</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="no-reviews-message">
+            No reviews found.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var review in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                Rating:
+                                <span class="rating-stars">
+                                    @for (int i = 0; i < review.Rating; i++)
+                                    {
+                                        <text>★</text>
+                                    }
+                                    @for (int i = (int)review.Rating; i < 5; i++)
+                                    {
+                                        <text>☆</text>
+                                    }
+                                </span>
+                            </h5>
+                            <p class="card-text"><strong>Comment:</strong> @review.Comment</p>
+                            <p class="card-text"><strong>User:</strong> @review.User.FullName</p>
+                            <p class="card-text"><strong>Product:</strong> @review.Product.Name</p>
+                            <div class="text-center mt-3">
+                                <a asp-action="Delete" asp-route-id="@review.Id" class="btn btn-info">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add hover effect to cards
+        const cards = document.querySelectorAll('.review-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 10px 25px rgba(212, 175, 55, 0.6)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.2)';
+            });
+        });
+    });
+</script>

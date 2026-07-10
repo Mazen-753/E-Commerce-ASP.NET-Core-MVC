@@ -1,0 +1,212 @@
+﻿@model ContactUs
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container noir-container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card noir-card">
+                <div class="card-header noir-header">
+                    <div class="d-flex align-items-center">
+                        <!-- Contact Icon -->
+                        <div class="contact-icon-wrapper me-3">
+                            <i class="bi bi-headset contact-icon"></i>
+                        </div>
+                        <div>
+                            <h3 class="gold-title mb-0">@ViewData["Title"]</h3>
+                            <p class="user-email mb-0">@User.Identity.Name</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <!-- User Email Field -->
+                        <div class="mb-4 noir-input-group">
+                            <label class="noir-label">Your Email</label>
+                            <input type="text" class="noir-input" value="@User.Identity.Name" readonly>
+                        </div>
+
+                        <!-- Request Type -->
+                        <div class="mb-4 noir-input-group">
+                            <label asp-for="Request" class="noir-label">Request Type</label>
+                            <select asp-for="Request" class="noir-select">
+                                <option value="0">Complaint</option>
+                                <option value="1">Suggestion</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="mb-4 noir-input-group">
+                            <label asp-for="UserRequestingString" class="noir-label">Message</label>
+                            <textarea asp-for="UserRequestingString" class="noir-textarea" rows="5"></textarea>
+                            <span asp-validation-for="UserRequestingString" class="noir-validation"></span>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="mb-4 noir-input-group">
+                            <label asp-for="PhoneNumber" class="noir-label">Phone Number (Optional)</label>
+                            <input asp-for="PhoneNumber" class="noir-input" />
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn noir-btn-gold">
+                                <i class="bi bi-send-fill me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --bg-elevated: #1c1c1c;
+            --border-subtle: #2a2a2a;
+            --gold: #d4af37;
+            --gold-soft: #e8c766;
+            --text-primary: #f2f2f2;
+            --text-muted: #9a9a9a;
+        }
+
+        body {
+            background-color: var(--bg-main) !important;
+            color: var(--text-primary);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .noir-container {
+            min-height: 100vh;
+        }
+
+        .noir-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .noir-header {
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+        }
+
+        .contact-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            transition: all 0.25s ease;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--gold-soft);
+        }
+
+        .contact-icon-wrapper:hover {
+            transform: scale(1.1);
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .user-email {
+            color: var(--gold-soft);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .gold-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .noir-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .noir-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gold-soft);
+            font-weight: 600;
+        }
+
+        .noir-input,
+        .noir-select,
+        .noir-textarea {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            transition: all 0.25s ease;
+        }
+
+            .noir-input[readonly] {
+                background: var(--bg-elevated);
+                color: var(--gold-soft);
+                border: 1px dashed rgba(212, 175, 55, 0.4);
+            }
+
+        .noir-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+            .noir-input:focus,
+            .noir-select:focus,
+            .noir-textarea:focus {
+                outline: none;
+                border-color: var(--gold);
+                box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+                background: var(--bg-main);
+                color: var(--text-primary);
+            }
+
+        .noir-validation {
+            display: block;
+            margin-top: 0.5rem;
+            color: #ff6b6b;
+            font-size: 0.875rem;
+        }
+
+        .noir-btn-gold {
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+        }
+
+            .noir-btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+                color: #0a0a0a;
+            }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

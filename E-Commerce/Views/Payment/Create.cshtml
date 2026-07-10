@@ -1,0 +1,181 @@
+﻿@model Payment
+@{
+    ViewData["Title"] = "Create Payment";
+}
+
+<style>
+    /* Dark Mode Base */
+    body {
+        background-color: #0a0a0a;
+        color: #f2f2f2;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    /* Glowing Form Container */
+    .form-container {
+        background-color: #141414;
+        border-radius: 15px;
+        border: 1px solid #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        padding: 30px;
+        transition: all 0.3s ease;
+        max-width: 600px;
+        margin: 30px auto;
+    }
+
+        .form-container:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+        }
+
+    /* Form Elements */
+    .form-group {
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .form-group:hover {
+            transform: translateX(5px);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #d4af37;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background-color: #1c1c1c !important;
+        border: 1px solid #d4af37 !important;
+        color: #ffffff !important;
+        border-radius: 8px;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            border-color: #d4af37 !important;
+            transform: scale(1.02);
+        }
+
+    /* Select Dropdown */
+    select.form-control {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 20px;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+        background: linear-gradient(to right, #d4af37, #e8c766);
+        border: none;
+        color: #0a0a0a;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+    /* Floating Animation */
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .floating-title {
+        text-align: center;
+        color: #d4af37;
+        margin-bottom: 30px;
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        animation: floating 3s ease-in-out infinite;
+    }
+</style>
+
+<div class="form-container">
+    <h2 class="floating-title">Create Payment</h2>
+
+    <form asp-action="Create" method="post">
+        <input type="hidden" asp-for="OrderId" />
+
+        <div class="form-group">
+            <label for="PaymentMethod" class="form-label">Payment Method</label>
+            <input type="text" class="form-control" id="PaymentMethod" name="PaymentMethod" value="Stripe" required />
+        </div>
+
+        <div class="form-group">
+            <label for="Amount" class="form-label">Amount</label>
+            <input type="number" class="form-control" id="Amount" name="Amount" required step="0.01" placeholder="Enter amount" />
+        </div>
+
+        <div class="form-group">
+            <label for="PaymentDate" class="form-label">Payment Date</label>
+            <input type="date" class="form-control" id="PaymentDate" name="PaymentDate" required />
+        </div>
+
+        <div class="form-group">
+            <label for="PaymentStatus" class="form-label">Payment Status</label>
+            <select class="form-control" name="paymentStatus" id="PaymentStatus">
+                @if (ViewBag.PaymentStatus != null)
+                {
+                    var paymentStatuses = ViewBag.PaymentStatus as List<paymentStaues>;
+                    foreach (var status in paymentStatuses)
+                    {
+                        <option value="@status">@status</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="form-group" style="text-align: center;">
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-save"></i> Save Payment
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Add focus effects
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateX(8px)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateX(0)';
+        });
+    });
+
+    // Add date picker styling
+    const dateInput = document.getElementById('PaymentDate');
+    if (dateInput) {
+        dateInput.style.colorScheme = 'dark';
+    }
+</script>

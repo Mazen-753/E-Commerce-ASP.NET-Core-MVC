@@ -1,0 +1,56 @@
+﻿@model Models.ViewModel.DeleteUserViewModel
+<style>
+    .card.bg-dark {
+        background-color: #141414 !important;
+        border: 1px solid #2a2a2a !important;
+        border-left: 4px solid #dc3545 !important;
+    }
+
+    .text-warning {
+        color: #d4af37 !important;
+    }
+
+    .btn-outline-light {
+        color: #ccc;
+        border-color: #666;
+    }
+
+        .btn-outline-light:hover {
+            color: #0a0a0a;
+            border-color: #d4af37;
+            background-color: #d4af37;
+        }
+
+    code.text-light {
+        background-color: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        color: #d4af37 !important;
+        padding: 2px 8px;
+        border-radius: 6px;
+    }
+</style>
+<div class="container mt-5">
+    <div class="card bg-dark text-light shadow-lg rounded">
+        <div class="card-body">
+            <h2 class="text-danger mb-4">
+                <i class="bi bi-trash-fill me-2"></i> Confirm Delete
+            </h2>
+            <p class="fs-5">
+                Are you sure you want to permanently delete the user
+                <strong class="text-warning">@Model.FullName</strong>
+                (Username: <code class="text-light">@Model.UserName</code>)?
+            </p>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="UserID" />
+                <div class="d-flex justify-content-start mt-4">
+                    <button type="submit" class="btn btn-danger me-2">
+                        <i class="bi bi-trash"></i> Yes, Delete
+                    </button>
+                    <a href="@Url.Action("Index", "User")" class="btn btn-outline-light">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

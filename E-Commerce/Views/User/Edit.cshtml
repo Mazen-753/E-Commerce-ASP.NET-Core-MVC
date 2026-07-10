@@ -1,0 +1,125 @@
+﻿@model Models.ViewModel.ProfileViewModel
+<style>
+    .card.bg-dark {
+        background-color: #141414 !important;
+        border: 1px solid #2a2a2a !important;
+    }
+
+    .text-info {
+        color: #d4af37 !important;
+    }
+
+    .text-warning {
+        color: #d4af37 !important;
+    }
+
+    .form-control.bg-secondary {
+        background-color: #1c1c1c !important;
+        color: #f2f2f2 !important;
+    }
+
+        .form-control.bg-secondary:focus {
+            background-color: #1c1c1c !important;
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+        }
+
+    .form-check-input:checked {
+        background-color: #d4af37 !important;
+        border-color: #d4af37 !important;
+    }
+
+    .btn-success {
+        background-color: #d4af37;
+        border-color: #d4af37;
+        color: #0a0a0a;
+    }
+
+        .btn-success:hover {
+            background-color: #b8912a;
+            border-color: #b8912a;
+            color: #0a0a0a;
+        }
+
+    .btn-outline-light {
+        color: #ccc;
+        border-color: #666;
+    }
+
+        .btn-outline-light:hover {
+            color: #0a0a0a;
+            border-color: #d4af37;
+            background-color: #d4af37;
+        }
+</style>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-light"><i class="bi bi-person-lines-fill me-2"></i> Edit User Profile</h2>
+        <a asp-controller="User" asp-action="Index" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left-circle"></i> Back to User List
+        </a>
+    </div>
+    <div class="card bg-dark text-light shadow-lg rounded">
+        <div class="card-body">
+            <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="UserName" class="form-label fw-bold text-info">Username</label>
+                        <input asp-for="UserName" class="form-control bg-secondary text-light border-0" placeholder="Enter username" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label fw-bold text-info">Full Name</label>
+                        <input asp-for="FullName" class="form-control bg-secondary text-light border-0" placeholder="Enter full name" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-bold text-info">Email</label>
+                        <input asp-for="Email" type="email" class="form-control bg-secondary text-light border-0" placeholder="Enter email address" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label fw-bold text-info">Address</label>
+                        <input asp-for="Address" class="form-control bg-secondary text-light border-0" placeholder="Enter address" />
+                    </div>
+                </div>
+                <h4 class="text-warning mt-4"><i class="bi bi-shield-lock-fill me-2"></i> Manage Roles</h4>
+                <div class="mb-3 ps-2">
+                    @for (int i = 0; i < Model.Roles.Count; i++)
+                    {
+                        <div class="form-check form-switch mb-2">
+                            <input asp-for="Roles[i].IsSelected" type="checkbox" class="form-check-input"
+                                   id="role-@i" />
+                            <label for="role-@i" class="form-check-label">@Model.Roles[i].RoleName</label>
+                            <input asp-for="Roles[i].RoleName" type="hidden" />
+                        </div>
+                    }
+                </div>
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-success me-2">
+                        <i class="bi bi-check-circle-fill"></i> Save Changes
+                    </button>
+                    <a asp-controller="User" asp-action="Index" class="btn btn-outline-light">
+                        <i class="bi bi-x-circle-fill"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger mt-3">
+            <h5 class="alert-heading"><i class="bi bi-exclamation-triangle-fill"></i> Form Submission Errors</h5>
+            <ul class="mb-0">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

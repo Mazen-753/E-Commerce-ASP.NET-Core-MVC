@@ -1,0 +1,262 @@
+﻿@model List<ContactUs>
+@{
+    ViewData["Title"] = "My Messages";
+}
+
+<div class="container noir-container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="gold-title">
+            <i class="bi bi-envelope-paper me-2"></i>@ViewData["Title"]
+        </h1>
+        <a asp-action="Create" class="btn noir-btn-gold">
+            <i class="bi bi-plus-circle-fill me-2"></i> New Message
+        </a>
+    </div>
+
+    <div class="card noir-card">
+        <div class="card-body p-0">
+            <div class="table-responsive noir-table">
+                <table class="table table-hover mb-0">
+                    <thead class="noir-header">
+                        <tr>
+                            <th class="ps-4">Type</th>
+                            <th>Content</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="@(!item.IsRead ? "unread-row" : "noir-row")">
+                                <td class="ps-4">
+                                    <span class="badge @(item.Request == ContactUs.RequestType.Complaint ? "noir-alert" : "badge-gold-outline")">
+                                        @(item.Request == ContactUs.RequestType.Complaint ? "Complaint" : "Suggestion")
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="text-truncate noir-text" style="max-width: 200px;">
+                                        @item.UserRequestingString
+                                    </div>
+                                </td>
+                                <td class="noir-text">@item.SubmissionDate.ToString("yyyy/MM/dd")</td>
+                                <td>
+                                    @if (item.IsRead)
+                                    {
+                                        <span class="badge noir-status">
+                                            <i class="bi bi-check-circle me-1"></i> Read
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge noir-alert">
+                                            <i class="bi bi-exclamation-circle me-1"></i> Pending
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    @if (!string.IsNullOrEmpty(item.AdminRespone))
+                                    {
+                                        <a asp-action="ViewResponse" asp-route-id="@item.Id" class="btn btn-sm noir-btn-outline-gold rounded">
+                                            <i class="bi bi-eye-fill me-1"></i> View Response
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="noir-text-muted">No response</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --bg-elevated: #1c1c1c;
+            --border-subtle: #2a2a2a;
+            --gold: #d4af37;
+            --gold-soft: #e8c766;
+            --text-primary: #f2f2f2;
+            --text-muted: #9a9a9a;
+        }
+
+        body {
+            background-color: var(--bg-main) !important;
+        }
+
+        .noir-container {
+            background: var(--bg-main);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .gold-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .noir-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        .noir-table {
+            --bs-table-bg: transparent;
+            --bs-table-striped-bg: rgba(212, 175, 55, 0.03);
+            --bs-table-hover-bg: rgba(212, 175, 55, 0.07);
+            color: var(--text-primary);
+        }
+
+        .noir-header {
+            background: var(--bg-elevated);
+            color: var(--gold-soft);
+            border-bottom: 2px solid var(--border-subtle);
+            letter-spacing: 0.5px;
+        }
+
+        .noir-row {
+            background: var(--bg-card);
+            transition: all 0.25s ease;
+        }
+
+            .noir-row:hover {
+                background: var(--bg-elevated);
+            }
+
+        .unread-row {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid var(--gold);
+        }
+
+        .noir-text {
+            color: var(--text-primary);
+        }
+
+        .noir-text-muted {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .badge-gold-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-soft);
+        }
+
+        .noir-status {
+            background: rgba(76, 175, 80, 0.15);
+            color: #a5d6a7;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .noir-alert {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .noir-btn-gold {
+            border: none;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+            transition: all 0.25s ease;
+        }
+
+            .noir-btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+                color: #0a0a0a;
+            }
+
+        .noir-btn-outline-gold {
+            border: 1px solid var(--gold);
+            color: var(--gold-soft);
+            background: transparent;
+        }
+
+            .noir-btn-outline-gold:hover {
+                background-color: var(--gold);
+                color: #0a0a0a;
+            }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.0/signalr.min.js"></script>
+    <script>
+        @if (TempData["Success"] != null)
+        {
+                <text>
+                        Swal.fire({
+                            icon: 'success',
+                            title: '@TempData["Success"]',
+                            background: '#141414',
+                            color: '#f2f2f2',
+                            timer: 3000
+                        });
+                </text>
+        }
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/NotificationHub")
+            .build();
+
+        // 2. استقبل تحديث عدد الرسائل غير المقروءة
+        connection.on("UpdatedUnreadMessage", function (count) {
+            console.log("📊 Unread count updated:", count);
+
+            // حدث الـ Badge في الـ Navbar
+            $('#unread-badge').text(count);
+            $('#unread-count').text(count);
+
+            // لو العدد صفر، اخفي الـ Badge
+            if (count === 0) {
+                $('#unread-badge').hide();
+            } else {
+                $('#unread-badge').show();
+            }
+        });
+
+        // 3. استقبل الـ Response من الـ Admin (لو محتاج)
+        connection.on("ReviewAdminResponse", function (data) {
+            console.log("📩 New response received:", data);
+
+            // عرض إشعار للمستخدم
+            Swal.fire({
+                title: '📩 New Response',
+                text: data.Message,
+                icon: 'info',
+                confirmButtonColor: '#d4af37'
+            });
+        });
+
+        // 4. ابدأ الاتصال
+        connection.start()
+            .then(function () {
+                console.log("✅ Connected to Notification Hub");
+            })
+            .catch(function (err) {
+                console.error("❌ Connection failed:", err);
+            });
+    </script>
+}

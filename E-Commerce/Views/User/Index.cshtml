@@ -1,0 +1,186 @@
+﻿@model IEnumerable<ApplicationUserVM>
+
+@{
+    ViewBag.Title = "Users";
+}
+
+<style>
+    :root {
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --gold-dark: #b8912a;
+    }
+
+    .text-light.mb-4 i {
+        color: var(--gold);
+    }
+
+    .btn-outline-light {
+        color: #ccc;
+        border-color: #666;
+    }
+
+        .btn-outline-light:hover {
+            color: #0a0a0a;
+            border-color: var(--gold);
+            background-color: var(--gold);
+        }
+
+    .btn-primary {
+        background-color: var(--gold);
+        border-color: var(--gold);
+        color: #0a0a0a;
+    }
+
+        .btn-primary:hover {
+            background-color: var(--gold-dark);
+            border-color: var(--gold-dark);
+            color: #0a0a0a;
+        }
+
+    .btn-success {
+        background-color: var(--gold);
+        border-color: var(--gold);
+        color: #0a0a0a;
+    }
+
+        .btn-success:hover {
+            background-color: var(--gold-dark);
+            border-color: var(--gold-dark);
+            color: #0a0a0a;
+        }
+
+    .table-primary,
+    .table-primary > th,
+    .table-primary > td {
+        background-color: rgba(212, 175, 55, 0.85) !important;
+        border-color: var(--gold-dark) !important;
+    }
+
+    .badge.bg-info {
+        background-color: var(--gold) !important;
+        color: #0a0a0a !important;
+    }
+
+    .btn-outline-light.btn-sm {
+        color: #ccc;
+        border-color: #666;
+    }
+
+    .dropdown-menu-dark {
+        background-color: #141414;
+        border: 1px solid #2a2a2a;
+    }
+
+        .dropdown-menu-dark .dropdown-item:hover {
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+    table.table-dark {
+        background-color: #141414;
+    }
+
+        table.table-dark td {
+            background-color: #141414;
+        }
+</style>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-light"><i class="bi bi-people-fill me-2"></i>User Management</h2>
+
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <!-- Search Form -->
+    <form asp-action="Search" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchTerm" class="form-control bg-dark text-light border-secondary"
+                   placeholder="Search users by name or email" value="@ViewBag.SearchTerm" />
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </form>
+
+    <!-- Add User Button -->
+    <div class="mb-3">
+        <a asp-action="Add" class="btn btn-success">
+            <i class="bi bi-person-plus"></i> Add New User
+        </a>
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-responsive">
+        <table class="table table-dark table-bordered table-hover align-middle text-center shadow rounded">
+            <thead class="table-primary text-dark">
+                <tr>
+                    <th>User Name</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.UserName</td>
+                            <td>@user.FullName</td>
+                            <td>@user.Email</td>
+                            <td>
+                                <span class="badge bg-info text-dark">@string.Join(", ", user.Roles)</span>
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button"
+                                            id="dropdownMenuButton-@user.UserId" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Actions
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownMenuButton-@user.UserId">
+                                        <li>
+                                            <a class="dropdown-item" asp-action="Edit" asp-route-id="@user.UserId">
+                                                <i class="bi bi-pencil-square"></i> Edit
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@user.UserId">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="User" asp-action="ManageRoles" asp-route-userId="@user.UserId">
+                                                <i class="bi bi-shield-lock"></i> Manage Roles
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="User" asp-action="AllUserOrders" asp-route-userId="@user.UserId">
+                                                <i class="bi bi-card-checklist"></i> User Orders
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No users available.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bootstrap Icons (if not included in layout) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">

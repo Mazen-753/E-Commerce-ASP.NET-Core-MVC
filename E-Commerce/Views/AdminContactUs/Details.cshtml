@@ -1,0 +1,135 @@
+﻿@model ContactUs
+@{
+    ViewData["Title"] = "Message Details";
+}
+<div class="container-fluid noir-bg" style="min-height: 100vh;">
+    <div class="card noir-card mt-4">
+        <div class="card-header noir-card-header">
+            <h3 class="gold-title mb-0">
+                <i class="bi bi-envelope-open me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <dl class="row noir-text">
+                <dt class="col-sm-3">Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+                <dt class="col-sm-3">Type</dt>
+                <dd class="col-sm-9">
+                    <span class="badge badge-gold-outline">@Model.Request</span>
+                </dd>
+                <dt class="col-sm-3">Date</dt>
+                <dd class="col-sm-9">@Model.SubmissionDate.ToString("yyyy/M/d h:mm tt")</dd>
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">
+                    <span class="badge @(Model.IsRead ? "noir-status" : "noir-alert")">
+                        <i class="bi @(Model.IsRead ? "bi-check-circle" : "bi-exclamation-circle") me-1"></i>
+                        @(Model.IsRead ? "Read" : "Unread")
+                    </span>
+                </dd>
+                <dt class="col-sm-3">Message</dt>
+                <dd class="col-sm-9">
+                    <div class="noir-message p-3 mt-2">
+                        @Model.UserRequestingString
+                    </div>
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer noir-footer">
+            <a asp-action="Index" class="btn noir-btn noir-btn-gold">
+                <i class="bi bi-arrow-left me-1"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>
+@section Styles {
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --bg-elevated: #1c1c1c;
+            --border-subtle: #2a2a2a;
+            --gold: #d4af37;
+            --gold-soft: #e8c766;
+            --text-primary: #f2f2f2;
+            --text-muted: #9a9a9a;
+        }
+
+        .noir-bg {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .gold-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .noir-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .noir-card-header {
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 1.5rem;
+        }
+
+        .noir-text {
+            color: var(--text-primary);
+        }
+
+        .badge-gold-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-soft);
+        }
+
+        .noir-status {
+            background: rgba(76, 175, 80, 0.15);
+            color: #a5d6a7;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .noir-alert {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .noir-message {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--gold);
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .noir-footer {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .noir-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1.1rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .noir-btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+        }
+
+        .noir-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
+        }
+    </style>
+}

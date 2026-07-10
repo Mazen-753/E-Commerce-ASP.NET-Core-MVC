@@ -1,0 +1,339 @@
+﻿@model IEnumerable<ContactUs>
+@{
+    ViewData["Title"] = "Contact Messages";
+}
+
+@Html.AntiForgeryToken()
+
+<div class="container-fluid noir-bg" style="min-height: 100vh;">
+    <div class="d-flex justify-content-between align-items-center mb-4 pt-4">
+        <h1 class="gold-title">
+            <i class="bi bi-envelope-paper me-2"></i>@ViewData["Title"]
+        </h1>
+        <div>
+            <span class="badge badge-gold fs-6 p-2" id="unreadCounter">
+                <i class="bi bi-exclamation-circle me-1"></i>
+                @Model.Count(m => !m.IsRead) Unread
+            </span>
+        </div>
+    </div>
+
+    <div class="card noir-card mb-5">
+        <div class="card-body p-0">
+            <div class="table-responsive noir-table">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr class="noir-header">
+                            <th class="ps-4">Name</th>
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr data-id="@item.Id" class="@(!item.IsRead ? "unread-row" : "noir-row")">
+                                <td class="ps-4 fw-bold noir-text">@item.User?.UserName</td>
+                                <td>
+                                    <span class="badge badge-gold-outline">@item.Request</span>
+                                </td>
+                                <td>
+                                    <div class="text-truncate noir-text" style="max-width: 200px;">
+                                        @item.UserRequestingString
+                                    </div>
+                                </td>
+                                <td class="noir-text">@item.SubmissionDate.ToString("yyyy/M/d h:mm tt")</td>
+                                <td>
+                                    @if (item.IsRead)
+                                    {
+                                        <span class="badge noir-status">
+                                            <i class="bi bi-check-circle me-1"></i>Read
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge noir-alert">
+                                            <i class="bi bi-exclamation-circle me-1"></i>Unread
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group noir-btn-group" role="group">
+                                        <a asp-action="Respond" asp-route-id="@item.Id" class="btn btn-sm noir-btn noir-btn-gold rounded-end-0">
+                                            <i class="bi bi-reply"></i> Reply
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-sm noir-btn noir-btn-danger rounded-start-0 btn-delete">
+                                            <i class="bi bi-trash3"></i> Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --bg-elevated: #1c1c1c;
+            --border-subtle: #2a2a2a;
+            --gold: #d4af37;
+            --gold-soft: #e8c766;
+            --text-primary: #f2f2f2;
+            --text-muted: #9a9a9a;
+        }
+
+        .noir-bg {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .gold-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 12px;
+            display: inline-block;
+        }
+
+        .noir-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .noir-table {
+            --bs-table-bg: transparent;
+            --bs-table-striped-bg: rgba(212, 175, 55, 0.03);
+            --bs-table-hover-bg: rgba(212, 175, 55, 0.07);
+            color: var(--text-primary);
+        }
+
+        .noir-header {
+            background: var(--bg-elevated);
+            color: var(--gold-soft);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .noir-row {
+            background: var(--bg-card);
+            transition: all 0.25s ease;
+        }
+
+            .noir-row:hover {
+                background: var(--bg-elevated);
+            }
+
+        .noir-text {
+            color: var(--text-primary);
+        }
+
+        .badge-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+        }
+
+        .badge-gold-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-soft);
+        }
+
+        .noir-status {
+            background: rgba(76, 175, 80, 0.15);
+            color: #a5d6a7;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .noir-alert {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .noir-btn-group {
+            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+        }
+
+        .noir-btn {
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .noir-btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+        }
+
+        .noir-btn-danger {
+            background: #3a1414;
+            color: #e57373;
+            border: 1px solid #5c1f1f;
+        }
+
+        .noir-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .unread-row {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid var(--gold);
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Auto-refresh every 60 seconds
+        setTimeout(function(){
+            window.location.reload();
+        }, 60000);
+
+        // Handle row click (mark as read and navigate to details)
+        document.querySelectorAll('tr[data-id]').forEach(row => {
+            row.addEventListener('click', function(e) {
+                // Don't navigate if clicking on buttons
+                if (e.target.closest('a, button')) {
+                    return;
+                }
+
+                const messageId = this.getAttribute('data-id');
+                const isUnread = this.classList.contains('unread-row');
+
+                if (isUnread) {
+                    fetch('@Url.Action("MarkAsRead")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        },
+                        body: JSON.stringify({ id: messageId })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Update UI immediately
+                            this.classList.remove('unread-row');
+                            this.classList.add('noir-row');
+
+                            // Update status badge
+                            const statusBadge = this.querySelector('.noir-alert');
+                            if (statusBadge) {
+                                statusBadge.className = 'badge noir-status';
+                                statusBadge.innerHTML = '<i class="bi bi-check-circle me-1"></i>Read';
+                            }
+
+                            // Update counter
+                            updateUnreadCounter();
+                        }
+                    });
+                }
+
+                // Navigate to details page
+                window.location.href = '@Url.Action("Details")/' + messageId;
+            });
+        });
+
+        // Delete confirmation with SweetAlert2
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const url = this.getAttribute('href');
+                const row = this.closest('tr');
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#d4af37',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel',
+                    buttonsStyling: true,
+                    reverseButtons: true,
+                    background: '#141414',
+                    color: '#f2f2f2'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                Swal.fire({
+                                    title: 'Deleted!',
+                                    text: data.message,
+                                    icon: 'success',
+                                    background: '#141414',
+                                    color: '#f2f2f2'
+                                }).then(() => {
+                                    // Remove row with animation
+                                    row.style.animation = 'fadeOut 0.5s ease';
+                                    setTimeout(() => row.remove(), 500);
+                                    // Update counter
+                                    updateUnreadCounter();
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: data.message,
+                                    icon: 'error',
+                                    background: '#141414',
+                                    color: '#f2f2f2'
+                                });
+                            }
+                        })
+                        .catch(error => {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: 'An error occurred while deleting',
+                                icon: 'error',
+                                background: '#141414',
+                                color: '#f2f2f2'
+                            });
+                        });
+                    }
+                });
+            });
+        });
+
+        function updateUnreadCounter() {
+            const unreadCount = document.querySelectorAll('.unread-row').length;
+            document.getElementById('unreadCounter').innerHTML =
+                `<i class="bi bi-exclamation-circle me-1"></i>${unreadCount} Unread`;
+        }
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @@keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+}

@@ -1,0 +1,120 @@
+﻿@model ContactUs
+@{
+    ViewData["Title"] = "تعديل الرسالة";
+}
+<div class="noir-bg" dir="rtl" style="min-height: 100vh; padding-top: 1px;">
+    <div class="container mt-4">
+        <h1 class="gold-title text-center mb-4">تعديل الرسالة</h1>
+        <div class="noir-card p-4">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group mb-3">
+                    <label asp-for="Request" class="control-label noir-label">نوع الطلب</label>
+                    <select asp-for="Request" class="form-select noir-input" disabled>
+                        <option value="@ContactUs.RequestType.Complaint">شكوى</option>
+                        <option value="@ContactUs.RequestType.Suggestion">اقتراح</option>
+                    </select>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="UserRequestingString" class="control-label noir-label">الرسالة</label>
+                    <textarea asp-for="UserRequestingString" class="form-control noir-input" rows="5"></textarea>
+                    <span asp-validation-for="UserRequestingString" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="IsRead" class="control-label noir-label">الحالة</label>
+                    <select asp-for="IsRead" class="form-select noir-input">
+                        <option value="true">تم القراءة</option>
+                        <option value="false">غير مقروء</option>
+                    </select>
+                </div>
+                <div class="form-group text-center mt-4">
+                    <button type="submit" class="btn noir-btn-gold px-4">حفظ التعديلات</button>
+                    <a asp-action="Index" class="btn noir-btn-secondary px-4">العودة للقائمة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    .noir-bg {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+    }
+
+    .gold-title {
+        color: var(--text-primary);
+        font-weight: 700;
+        border-bottom: 2px solid var(--gold);
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    .noir-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .noir-label {
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .noir-input {
+        background-color: var(--bg-main);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: 8px;
+    }
+
+    .noir-input:focus {
+        background-color: var(--bg-main);
+        border-color: var(--gold);
+        box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+        color: var(--text-primary);
+    }
+
+    .noir-input:disabled {
+        opacity: 0.6;
+    }
+
+    .noir-btn-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+        border: none;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+    }
+
+    .noir-btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+        color: #0a0a0a;
+    }
+
+    .noir-btn-secondary {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: 8px;
+    }
+
+    .noir-btn-secondary:hover {
+        background: #242424;
+        color: var(--text-primary);
+    }
+</style>

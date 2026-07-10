@@ -1,0 +1,317 @@
+﻿@model IEnumerable<Models.Order>
+@{
+    ViewBag.Title = "Orders";
+    var statuses = Enum.GetNames(typeof(Models.OrderStatus)).Concat(new[] { "All" });
+}
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+        --hover-bg: rgba(212, 175, 55, 0.08);
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .order-list-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 15px;
+    }
+
+    .order-list-title {
+        color: var(--text-primary);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        font-weight: 700;
+        margin-bottom: 2rem;
+        text-align: center;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        display: block;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .nav-tabs {
+        border-bottom: 1px solid var(--border-subtle);
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+
+        .nav-tabs .nav-link {
+            color: var(--text-primary);
+            font-weight: 600;
+            border: 1px solid var(--border-subtle);
+            padding: 10px 20px;
+            margin-right: 5px;
+            border-radius: 8px 8px 0 0;
+            background-color: var(--bg-elevated);
+            transition: all 0.3s ease;
+        }
+
+            .nav-tabs .nav-link:hover {
+                border-color: var(--gold);
+                transform: translateY(-3px);
+            }
+
+            .nav-tabs .nav-link.active {
+                background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+                color: #0a0a0a !important;
+                border-color: var(--gold);
+                box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+            }
+
+    .order-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: var(--bg-card);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+        .order-table th {
+            background-color: var(--bg-elevated);
+            color: var(--gold);
+            font-weight: 600;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .order-table td {
+            padding: 12px 15px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .order-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .order-table tr:hover {
+            background-color: var(--hover-bg);
+        }
+
+    .status-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: capitalize;
+    }
+
+    .badge-approved {
+        background-color: rgba(40, 167, 69, 0.2);
+        color: #28a745;
+        border: 1px solid #28a745;
+    }
+
+    .badge-pending {
+        background-color: rgba(255, 193, 7, 0.2);
+        color: #ffc107;
+        border: 1px solid #ffc107;
+    }
+
+    .badge-canceled {
+        background-color: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+        border: 1px solid #dc3545;
+    }
+
+    .badge-delivered {
+        background-color: rgba(212, 175, 55, 0.15);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+    }
+
+    .badge-dark {
+        background-color: rgba(154, 154, 154, 0.15);
+        color: var(--text-muted);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .action-btn {
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        margin: 2px;
+        border: none;
+        min-width: 80px;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .btn-details {
+        background-color: rgba(212, 175, 55, 0.15);
+        color: var(--gold);
+    }
+
+        .btn-details:hover {
+            background-color: var(--gold);
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.4);
+        }
+
+    .btn-edit {
+        background-color: rgba(255, 193, 7, 0.2);
+        color: #ffc107;
+    }
+
+        .btn-edit:hover {
+            background-color: #ffc107;
+            color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255, 193, 7, 0.4);
+        }
+
+    .btn-delete {
+        background-color: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+    }
+
+        .btn-delete:hover {
+            background-color: #dc3545;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(220, 53, 69, 0.4);
+        }
+
+    .empty-state {
+        color: #ff6b6b;
+        font-weight: 600;
+        text-align: center;
+        padding: 30px;
+    }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .nav-tabs .nav-link {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+
+        .order-table th,
+        .order-table td {
+            padding: 10px 8px;
+            font-size: 0.9rem;
+        }
+
+        .action-btn {
+            min-width: 60px;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<div class="order-list-container">
+    <h1 class="order-list-title">@ViewBag.Title</h1>
+
+    <ul class="nav nav-tabs">
+        @foreach (var status in statuses)
+        {
+            <li class="nav-item">
+                <a class="nav-link @(ViewBag.SelectedStatus == status ? "active" : "")"
+                   href="@Url.Action("Orders", "Order", new { status = status })">
+                    @status
+                </a>
+            </li>
+        }
+    </ul>
+
+    <table class="order-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Order Date</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Shipping Address</th>
+                <th>Discount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="8" class="empty-state">No orders found for this status.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.User?.UserName ?? "N/A"</td>
+                        <td>@order.OrderDate.ToString("MM/dd/yyyy")</td>
+                        <td>@order.TotalAmount.ToString("C")</td>
+                        <td>
+                            <span class="status-badge @(GetStatusBadgeClass(order.Status))">@order.Status</span>
+                        </td>
+                        <td>@order.ShippingAddress ?? "N/A"</td>
+                        <td>@order.Discount?.Name ?? "N/A"</td>
+                        <td>
+                            <a href="@Url.Action("Details", "Order", new { id = order.Id })"
+                               class="action-btn btn-details">Details</a>
+                            <a href="@Url.Action("Edit", "Order", new { id = order.Id })"
+                               class="action-btn btn-edit">Edit</a>
+                            <a href="@Url.Action("Delete", "Order", new { id = order.Id })"
+                               class="action-btn btn-delete">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@functions {
+    private string GetStatusBadgeClass(Models.OrderStatus status)
+    {
+        switch (status)
+        {
+            case Models.OrderStatus.Approved:
+                return "badge-approved";
+            case Models.OrderStatus.Pending:
+                return "badge-pending";
+            case Models.OrderStatus.Canceled:
+                return "badge-canceled";
+            case Models.OrderStatus.Delivered:
+                return "badge-delivered";
+            default:
+                return "badge-dark";
+        }
+    }
+}

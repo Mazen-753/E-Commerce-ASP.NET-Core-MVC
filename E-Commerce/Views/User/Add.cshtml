@@ -1,0 +1,164 @@
+﻿@model Models.ViewModel.AddUserViewModel
+
+<style>
+    .card-glow {
+        background-color: #141414;
+        border: 1px solid #2a2a2a;
+        border-radius: 1.5rem;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+        color: #f2f2f2;
+    }
+
+    .form-label {
+        color: #d4af37;
+        font-weight: 600;
+    }
+
+    .form-control {
+        background-color: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        color: #fff;
+    }
+
+        .form-control:focus {
+            background-color: #1c1c1c;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+            color: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #9a9a9a;
+        }
+
+    .form-check-label {
+        color: #ccc;
+    }
+
+    .btn-glow {
+        background: linear-gradient(135deg, #d4af37 0%, #b8912a 100%);
+        border: none;
+        color: #0a0a0a;
+        font-weight: 600;
+        transition: 0.3s ease-in-out;
+    }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5), 0 0 20px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, #e8c766 0%, #d4af37 100%);
+            color: #0a0a0a;
+        }
+
+    .btn-outline-light {
+        color: #ccc;
+        border-color: #666;
+    }
+
+        .btn-outline-light:hover {
+            color: #0a0a0a;
+            border-color: #d4af37;
+            background-color: #d4af37;
+        }
+
+    h2 {
+        color: #d4af37;
+        font-weight: bold;
+    }
+
+    .text-info {
+        color: #d4af37 !important;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Add New User</h2>
+        <a asp-controller="User" asp-action="Index" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left-circle"></i> Back to User List
+        </a>
+    </div>
+
+    <div class="card card-glow p-4">
+        <form asp-action="Add" method="post" class="needs-validation" novalidate>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="UserName" class="form-label">Username</label>
+                    <input asp-for="UserName" class="form-control" placeholder="Enter username" />
+                    <span asp-validation-for="UserName" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Address" class="form-label">Address</label>
+                    <input asp-for="Address" class="form-control" placeholder="Enter address" />
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <h5 class="text-info fw-bold mt-4">Assign Roles</h5>
+            <div class="row mb-3">
+                @for (int i = 0; i < Model.Roles.Count; i++)
+                {
+                    <div class="col-md-3 form-check ms-3">
+                        <input asp-for="Roles[i].IsSelected" type="checkbox" class="form-check-input" id="role-@i" />
+                        <label for="role-@i" class="form-check-label">@Model.Roles[i].RoleName</label>
+                        <input asp-for="Roles[i].RoleName" type="hidden" />
+                    </div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-glow me-2 px-4">
+                    <i class="bi bi-check-circle-fill"></i> Save
+                </button>
+                <a asp-controller="User" asp-action="Index" class="btn btn-outline-light px-4">
+                    <i class="bi bi-x-circle-fill"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger mt-4">
+            <h5 class="alert-heading">Form Submission Errors</h5>
+            <ul class="mb-0">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

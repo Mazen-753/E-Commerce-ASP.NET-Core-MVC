@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<section class="py-5 privacy-section">
+    <div class="container">
+        <div class="privacy-card mx-auto">
+            <h1 class="page-title">@ViewData["Title"]</h1>
+            <p class="privacy-text">Use this page to detail your site's privacy policy.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    .privacy-section {
+        background-color: var(--bg-main);
+        min-height: 60vh;
+    }
+
+    .privacy-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+        padding: 40px;
+        max-width: 800px;
+    }
+
+    .page-title {
+        color: var(--text-primary);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    .privacy-text {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        margin: 0;
+    }
+</style>

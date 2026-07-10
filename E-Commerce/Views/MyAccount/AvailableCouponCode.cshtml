@@ -1,0 +1,211 @@
+﻿@model IEnumerable<Discount>
+@{
+    ViewData["Title"] = "Discounts List";
+}
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .discounts-container {
+        background-color: var(--bg-card);
+        border-radius: 16px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+        padding: 30px;
+        max-width: 1200px;
+        margin: 40px auto;
+        transition: all 0.3s ease;
+    }
+
+        .discounts-container:hover {
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.22);
+        }
+
+    .page-title {
+        color: var(--text-primary);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 2rem;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        display: inline-block;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .btn {
+        border-radius: 50px;
+        padding: 10px 22px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-secondary {
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+    }
+
+        .btn-secondary:hover {
+            background-color: var(--gold);
+            color: #0a0a0a;
+            transform: translateX(-5px);
+        }
+
+    .discounts-table {
+        background-color: var(--bg-card);
+        color: var(--text-primary);
+        margin-top: 30px;
+        border: 1px solid var(--border-subtle);
+    }
+
+        .discounts-table thead {
+            background-color: var(--bg-elevated);
+            color: var(--gold) !important;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .discounts-table th {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px;
+        }
+
+        .discounts-table td {
+            padding: 12px 15px;
+            border-color: var(--border-subtle);
+            vertical-align: middle;
+        }
+
+        .discounts-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+            .discounts-table tbody tr:hover {
+                background-color: var(--bg-elevated);
+                transform: translateX(5px);
+            }
+
+    .discount-rate {
+        color: var(--gold);
+        font-weight: 700;
+    }
+
+    .no-coupons {
+        padding: 20px;
+        background-color: rgba(212, 175, 55, 0.08);
+        color: var(--gold-soft);
+        border: 1px solid var(--gold);
+        border-radius: 12px;
+        text-align: center;
+        font-size: 1.1rem;
+        margin-top: 30px;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+    }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .discounts-container {
+            padding: 20px;
+        }
+
+        .discounts-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="discounts-container">
+    <div class="text-center">
+        <h1 class="page-title">@ViewData["Title"]</h1>
+    </div>
+
+    <div class="mb-4">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-2"></i> Back to Home
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="no-coupons">
+            <i class="bi bi-tag-fill me-2"></i>
+            <p class="mb-0 d-inline">No coupons available at the moment. Please check back later!</p>
+        </div>
+    }
+    else
+    {
+        <table class="table discounts-table table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Discount Rate</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Usage Limit</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var discount in Model)
+                {
+                    <tr>
+                        <td>@discount.Name</td>
+                        <td class="discount-rate">@discount.DiscountRate %</td>
+                        <td>@discount.StartDate.ToString("dd MMM yyyy")</td>
+                        <td>@discount.EndDate.ToString("dd MMM yyyy")</td>
+                        <td>@discount.CouponCounter</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<script>
+    document.querySelectorAll('.discounts-table tbody tr').forEach(row => {
+        row.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(8px)';
+            this.style.boxShadow = '0 5px 15px rgba(212, 175, 55, 0.2)';
+        });
+
+        row.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(5px)';
+            this.style.boxShadow = 'none';
+        });
+    });
+</script>

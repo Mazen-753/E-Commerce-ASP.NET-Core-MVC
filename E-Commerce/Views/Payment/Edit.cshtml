@@ -1,0 +1,229 @@
+﻿@model Payment
+
+@{
+    ViewData["Title"] = "Edit Payment";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-primary floating-title">Edit Payment</h2>
+    <form asp-action="Edit" method="post" class="needs-validation glowing-form p-4 rounded form-hover-animate" novalidate>
+        <input asp-for="OrderId" type="hidden" />
+
+        <!-- Payment Date -->
+        <div class="mb-4 form-group-animate">
+            <label asp-for="PaymentDate" class="form-label fw-semibold text-light">Payment Date</label>
+            <input asp-for="PaymentDate" class="form-control bg-dark text-white border-secondary input-hover-effect" type="datetime-local" required />
+            <span asp-validation-for="PaymentDate" class="text-danger small"></span>
+        </div>
+
+        <!-- Amount -->
+        <div class="mb-4 form-group-animate">
+            <label asp-for="Amount" class="form-label fw-semibold text-light">Amount</label>
+            <input asp-for="Amount" class="form-control bg-dark text-white border-secondary input-hover-effect" placeholder="Enter amount" required />
+            <span asp-validation-for="Amount" class="text-danger small"></span>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="mb-4 form-group-animate">
+            <label asp-for="PaymentMetod" class="form-label fw-semibold text-light">Payment Method</label>
+            <input asp-for="PaymentMetod" class="form-control bg-dark text-white border-secondary input-hover-effect" placeholder="Enter payment method" required />
+            <span asp-validation-for="PaymentMetod" class="text-danger small"></span>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-4 form-group-animate">
+            <label asp-for="Staues" class="form-label fw-semibold text-light">Payment Status</label>
+            <select asp-for="Staues" class="form-select bg-dark text-white border-secondary input-hover-effect" required>
+                <option value="0">Success</option>
+                <option value="1">Cancelled</option>
+                <option value="2">Pending</option>
+            </select>
+            <span asp-validation-for="Staues" class="text-danger small"></span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-primary me-2 btn-hover-grow">Save</button>
+            <a asp-action="Index" class="btn btn-outline-light btn-hover-grow">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    body {
+        background-color: #0a0a0a;
+        color: #f2f2f2;
+    }
+
+    .container {
+        max-width: 600px;
+        padding: 20px;
+    }
+
+    /* Floating title animation */
+    .floating-title {
+        animation: floating 3s ease-in-out infinite;
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+
+    /* Form hover animation */
+    .form-hover-animate {
+        transition: all 0.3s ease;
+    }
+
+        .form-hover-animate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+    /* Form group animation */
+    .form-group-animate {
+        transition: all 0.3s ease;
+    }
+
+        .form-group-animate:hover {
+            transform: translateX(5px);
+        }
+
+    /* Input hover effect */
+    .input-hover-effect {
+        transition: all 0.3s ease;
+    }
+
+        .input-hover-effect:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+    /* Blue glow effect for form */
+    .glowing-form {
+        background-color: #141414;
+        box-shadow: 0 0 15px #d4af37;
+        border: 1px solid #d4af37;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        background-color: #141414 !important;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            background-color: #1c1c1c !important;
+            transform: scale(1.02);
+        }
+
+    /* Button hover grow effect */
+    .btn-hover-grow {
+        transition: all 0.3s ease;
+    }
+
+        .btn-hover-grow:hover {
+            transform: scale(1.05);
+        }
+
+    .text-primary {
+        color: #d4af37 !important;
+    }
+
+    .btn-primary {
+        background-color: #d4af37;
+        border-color: #d4af37;
+        color: #0a0a0a;
+        padding: 0.5rem 1.25rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+        .btn-primary:hover {
+            background-color: #b8912a;
+            border-color: #8f6f1f;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+    .btn-outline-light {
+        color: #ccc;
+        border-color: #555;
+        padding: 0.5rem 1.25rem;
+        font-size: 1.1rem;
+    }
+
+        .btn-outline-light:hover {
+            background-color: #d4af37;
+            color: #0a0a0a;
+            border-color: #d4af37;
+        }
+
+    .mb-4 {
+        margin-bottom: 1.5rem;
+    }
+
+    .text-danger {
+        font-size: 0.875rem;
+        color: #ff6b6b !important;
+    }
+
+    .needs-validation .form-control:invalid {
+        border-color: #dc3545;
+    }
+
+    .needs-validation .form-control:valid {
+        border-color: #d4af37;
+    }
+
+    .is-invalid {
+        border-color: #dc3545;
+    }
+
+    .is-valid {
+        border-color: #d4af37;
+    }
+
+    /* Custom scrollbar for select */
+    .form-select {
+        color-scheme: dark;
+    }
+</style>
+
+<script>
+    // Additional animation on mouse enter
+    document.querySelector('.form-hover-animate').addEventListener('mouseenter', function() {
+        this.style.transition = 'all 0.3s ease';
+        this.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.5)';
+    });
+
+    document.querySelector('.form-hover-animate').addEventListener('mouseleave', function() {
+        this.style.boxShadow = '0 0 15px #d4af37';
+    });
+
+    // Input focus effects
+    document.querySelectorAll('.input-hover-effect').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateX(8px)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateX(0)';
+        });
+    });
+</script>

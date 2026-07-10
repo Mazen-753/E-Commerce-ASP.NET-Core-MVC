@@ -1,0 +1,245 @@
+﻿@model ContactUs
+@{
+    ViewData["Title"] = "Respond to Message";
+    var adminName = User.Identity.Name;
+}
+
+<div class="container noir-container py-4">
+    <div class="card noir-card">
+        <div class="card-header noir-card-header">
+            <h3 class="gold-title mb-0">
+                <i class="bi bi-reply-fill me-2"></i> @ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body noir-body">
+            <form asp-action="Respond" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-4">
+                    <h5 class="text-gold mb-3">
+                        <i class="bi bi-envelope-open me-2"></i> Original Message
+                    </h5>
+                    <div class="noir-frame p-3">
+                        <p class="noir-text">
+                            <strong>From:</strong>
+                            @if (!string.IsNullOrEmpty(Model.UserId))
+                            {
+                                <span>@(Model.User?.UserName ?? "Registered User")</span>
+                            }
+                            else
+                            {
+                                <span>@(Model.Name == "غير محدد" ? "Guest" : Model.Name)</span>
+                            }
+                        </p>
+                        <p class="noir-text">
+                            <strong>Type:</strong>
+                            <span class="badge @(Model.Request == ContactUs.RequestType.Complaint ? "noir-alert" : "badge-gold-outline")">
+                                @Model.Request
+                            </span>
+                        </p>
+                        <p class="noir-text"><strong>Date:</strong> @Model.SubmissionDate.ToString("yyyy/MM/dd hh:mm tt")</p>
+                        <div class="noir-text mt-2 p-2 noir-message-content">
+                            @Model.UserRequestingString
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.AdminRespone))
+                {
+                    <div class="mb-4">
+                        <h5 class="text-gold mb-3">
+                            <i class="bi bi-clock-history me-2"></i> Previous Responses
+                        </h5>
+                        <div class="noir-frame p-3">
+                            <p class="noir-text"><strong>Response Date:</strong> @Model.ResponseTime?.ToString("yyyy/MM/dd hh:mm tt")</p>
+                            <div class="noir-text mt-2 p-2 noir-message-content noir-admin-response">
+                                @Model.AdminRespone
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="mb-4">
+                    <h5 class="text-gold mb-3">
+                        <i class="bi bi-pencil-square me-2"></i> Your Response
+                        <span class="admin-badge">
+                            @adminName <i class="bi bi-crown-fill crown-icon"></i>
+                        </span>
+                    </h5>
+                    <div class="form-group">
+                        <textarea asp-for="AdminRespone" class="form-control noir-textarea"
+                                  rows="5" placeholder="Type your response here..." required></textarea>
+                        <span asp-validation-for="AdminRespone" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn noir-btn noir-btn-secondary">
+                        <i class="bi bi-arrow-left-circle me-2"></i> Back
+                    </a>
+                    <button type="submit" class="btn noir-btn noir-btn-gold">
+                        <i class="bi bi-send-fill me-2"></i> Send Response
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --bg-elevated: #1c1c1c;
+            --border-subtle: #2a2a2a;
+            --gold: #d4af37;
+            --gold-soft: #e8c766;
+            --text-primary: #f2f2f2;
+            --text-muted: #9a9a9a;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .noir-container {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .noir-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .noir-card-header {
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .gold-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .noir-frame {
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        .noir-message-content {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            border-radius: 8px;
+        }
+
+        .noir-textarea {
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            min-height: 150px;
+            transition: all 0.25s ease;
+        }
+
+            .noir-textarea:focus {
+                background: var(--bg-elevated);
+                border-color: var(--gold);
+                box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+                color: var(--text-primary);
+                outline: none;
+            }
+
+        .noir-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .noir-btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+            color: #0a0a0a;
+        }
+
+        .noir-btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .noir-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-elevated);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .crown-icon {
+            color: var(--gold);
+        }
+
+        .text-gold {
+            color: var(--gold-soft);
+            font-weight: 600;
+        }
+
+        .noir-text {
+            color: var(--text-primary);
+        }
+
+        .badge-gold-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-soft);
+        }
+
+        .noir-alert {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-resize textarea
+            const textarea = document.querySelector('.noir-textarea');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            // Initialize with correct height
+            textarea.dispatchEvent(new Event('input'));
+        });
+    </script>
+}

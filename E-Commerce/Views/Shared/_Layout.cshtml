@@ -1,0 +1,530 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] Elsheiry</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'><path d='M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z'/></svg>">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    @RenderSection("Styles", required: false)
+
+    <style>
+        html, body {
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main.main-content {
+            flex: 1 0 auto;
+            position: relative;
+            z-index: 1;
+            margin: 1rem 0 1rem 0;
+        }
+
+        body {
+            overflow-x: hidden;
+            transition: margin-left 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f2f2f2;
+            background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
+            animation: shimmer 10s infinite alternate;
+        }
+
+        @@keyframes shimmer {
+            0% {
+                background-color: #0a0a0a;
+            }
+
+            50% {
+                background-color: #141414;
+            }
+
+            100% {
+                background-color: #0a0a0a;
+            }
+        }
+
+        /* النجوم المتحركة - أصغر حجمًا */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            box-shadow: 0 0 5px 0.5px rgba(255, 255, 255, 0.6);
+        }
+
+        @@keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.9);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* تأثير لمعان للعناصر */
+        .glow-effect {
+            transition: all 0.3s ease;
+        }
+
+            .glow-effect:hover {
+                box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            }
+
+        .navbar-nav {
+            gap: 0.5rem;
+        }
+
+            .navbar-nav .nav-item {
+                margin-right: 0.5rem;
+            }
+
+        .navbar .nav-link {
+            padding: 0.5rem 0.9rem;
+        }
+
+        .navbar {
+            background-color: rgba(20, 20, 20, 0.95) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.7);
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+            .navbar .nav-link,
+            .navbar .navbar-brand {
+                color: #ffffff !important;
+                transition: all 0.3s ease;
+                font-weight: 500;
+            }
+
+                .navbar .nav-link:hover {
+                    color: #d4af37 !important;
+                    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+                }
+
+        .btn-outline-info,
+        .btn-outline-info:hover {
+            color: #d4af37;
+            border-color: #d4af37;
+            background-color: transparent;
+        }
+
+            .btn-outline-info:hover {
+                background-color: #d4af37;
+                color: #0a0a0a;
+                box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            }
+
+        .drawer {
+            background-color: rgba(20, 20, 20, 0.95);
+            color: #f2f2f2;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100%;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1040;
+            padding: 1rem;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+            overflow-y: auto; 
+            overflow-x: hidden; =
+            scroll-behavior: smooth;
+        }
+
+            .drawer.show {
+                transform: translateX(0);
+            }
+
+            .drawer a {
+                color: #e0e0e0;
+                display: block;
+                margin-bottom: 0.85rem;
+                text-decoration: none;
+                padding: 0.6rem 1rem;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+            }
+
+                .drawer a:hover {
+                    background-color: rgba(212, 175, 55, 0.15);
+                    color: #d4af37;
+                    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+                }
+
+                .drawer a i {
+                    margin-right: 10px;
+                    width: 20px;
+                    text-align: center;
+                }
+
+            .drawer #productSubmenu {
+                margin-bottom: 0.85rem;
+                margin-top: -0.4rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+                .drawer #productSubmenu a {
+                    margin-bottom: 0;
+                }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+            .drawer-header h5 {
+                color: #d4af37;
+                margin: 0;
+                font-size: 1.2rem;
+                text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+            }
+
+        footer {
+            background-color: rgba(20, 20, 20, 0.95);
+            color: #aaa;
+            text-align: center;
+            padding: 1.2rem;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+            footer a {
+                color: #d4af37;
+                transition: all 0.3s ease;
+            }
+
+                footer a:hover {
+                    color: #e8c766;
+                    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+                    text-decoration: none;
+                }
+
+        .alerts-wrapper {
+            padding: 1rem 1.75rem 0;
+        }
+
+            .alerts-wrapper .alert {
+                margin-bottom: 1rem;
+            }
+
+        .alert {
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: opacity 0.5s ease-out;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .alert-success {
+            background-color: rgba(33, 62, 45, 0.9);
+            color: #86efac;
+        }
+
+        .alert-danger {
+            background-color: rgba(75, 28, 28, 0.9);
+            color: #f87171;
+        }
+
+        .alert-info {
+            background-color: rgba(58, 46, 15, 0.9);
+            color: #e8c766;
+        }
+
+        .card {
+            background-color: rgba(20, 20, 20, 0.9);
+            color: #f8f9fa;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.4);
+            }
+
+            .card .btn {
+                background-color: #d4af37;
+                color: #0a0a0a;
+                border: none;
+                transition: all 0.3s ease;
+            }
+
+                .card .btn:hover {
+                    background-color: #b8912a;
+                    color: #0a0a0a;
+                    box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+                }
+
+        input.form-control {
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+            input.form-control:focus {
+                background-color: rgba(28, 28, 28, 0.9);
+                border-color: #d4af37;
+                box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+            }
+
+            input.form-control::placeholder {
+                color: #9a9a9a;
+            }
+
+        .main-content {
+            padding: 2rem 1.75rem !important;
+        }
+
+        .shifted {
+            margin-left: 250px;
+        }
+    </style>
+</head>
+<body>
+    <!-- النجوم المتحركة -->
+    <div class="stars" id="starsContainer"></div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-cart3 me-2"></i>Elsheiry
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a class="nav-link position-relative" asp-area="" asp-controller="AdminContactUs" asp-action="Index">
+                                        <i class="bi bi-headset me-1"></i> Contact Messages
+                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="adminContactBadge" style="display:none">
+                                            0
+                                        </span>
+                                    </a>
+                                }
+                                else if (User.IsInRole("Customer"))
+                                {
+                                    <a class="nav-link position-relative" asp-area="" asp-controller="ContactUs" asp-action="Index">
+                                        <i class="bi bi-envelope me-1"></i> Contact Us
+                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="userContactBadge" style="display:none">
+                                            0
+                                        </span>
+                                    </a>
+                                }
+                            }
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-outline-info" id="drawerToggle">Menu</button>
+                        <partial name="_LoginPartial.cshtml" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="alerts-wrapper">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                @TempData["InfoMessage"]
+            </div>
+        }
+    </div>
+
+    <div class="drawer" id="sidebarDrawer">
+        <div class="drawer-header">
+            <h5 class="text-white">Dashboard</h5>
+            <button id="drawerClose" class="btn btn-sm text-white">&times;</button>
+        </div>
+        @if (User.Identity.IsAuthenticated)
+        {
+            if (User.IsInRole("Admin"))
+            {
+                <a href="/User/Index"><i class="bi bi-people"></i> Users</a>
+                <a href="#" data-bs-toggle="collapse" data-bs-target="#productSubmenu"><i class="bi bi-box"></i> Products</a>
+                <div class="collapse" id="productSubmenu">
+                    <a href="/Product/Index" class="ms-3"><i class="bi bi-circle"></i> All Products</a>
+                    <a href="/Product/OutOfStockProduct" class="ms-3"><i class="bi bi-circle"></i> Out of Stock</a>
+                </div>
+                <a href="/Category/Index"><i class="bi bi-tags"></i> Categories</a>
+                <a href="/Cart/Index"><i class="bi bi-cart"></i> Cart</a>
+                <a href="/Payment/Index"><i class="bi bi-credit-card"></i> Payments</a>
+                <a href="/Discount/Index"><i class="bi bi-percent"></i> Discounts</a>
+                <a href="/Review/Index"><i class="bi bi-chat-left-text"></i> Reviews</a>
+                <a href="/Order/Index"><i class="bi bi-receipt"></i> Orders</a>
+                <a href="/OrderItem/Index"><i class="bi bi-list-check"></i> Order Items</a>
+                <a href="/Product/Statistics"><i class="bi bi-bar-chart"></i> Statistics</a>
+            }
+            else if (User.IsInRole("Customer"))
+            {
+                <a href="/Cart/Index"><i class="bi bi-cart"></i> Cart</a>
+                <a href="/MyAccount/Index"><i class="bi bi-box-arrow-down"></i> My Orders</a>
+                <a href="/MyAccount/MyReviews"><i class="bi bi-star"></i> My Reviews</a>
+                <a href="/myaccount/AvailableCouponCode"><i class="bi bi-ticket"></i> Coupons</a>
+                <a href="/myaccount/BestSeller"><i class="bi bi-trophy"></i> Best Sellers</a>
+            }
+        }
+        else
+        {
+            <a href="/Identity/Account/Login"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+        }
+    </div>
+
+    <main role="main" class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer>
+        &copy; 2024 - team - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", false)
+
+    <script>
+        // إنشاء النجوم المتحركة - أحجام أصغر
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            const starsCount = 200; // زيادة عدد النجوم لتعويض صغر الحجم
+
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                // أحجام أصغر (بين 0.5px و 2px)
+                const size = 0.5 + Math.random() * 1.5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+
+                // مواقع عشوائية
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+
+                // مدة ومدة تأخير عشوائية للوميض
+                const duration = `${3 + Math.random() * 7}s`;
+                const delay = `${Math.random() * 5}s`;
+                star.style.setProperty('--duration', duration);
+                star.style.animationDelay = delay;
+
+                // شفافية متغيرة
+                star.style.opacity = `${0.2 + Math.random() * 0.5}`;
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // تشغيل إنشاء النجوم عند تحميل الصفحة
+        window.addEventListener('load', createStars);
+
+        // التحكم في الدرج الجانبي
+        const drawer = document.getElementById('sidebarDrawer');
+        const drawerToggle = document.getElementById('drawerToggle');
+        const drawerClose = document.getElementById('drawerClose');
+        const mainContent = document.querySelector('.main-content');
+
+        drawerToggle.addEventListener('click', () => {
+            drawer.classList.toggle('show');
+            mainContent.classList.toggle('shifted');
+        });
+
+        drawerClose.addEventListener('click', () => {
+            drawer.classList.remove('show');
+            mainContent.classList.remove('shifted');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!drawer.contains(e.target) && !drawerToggle.contains(e.target)) {
+                drawer.classList.remove('show');
+                mainContent.classList.remove('shifted');
+            }
+        });
+
+        // إخفاء التنبيهات بعد 5 ثوان
+        window.onload = function () {
+            setTimeout(function () {
+                document.querySelectorAll('.alert').forEach(alert => alert.classList.add('fade'));
+            }, 5000);
+        };
+
+        // إضافة تأثير لمعان للعناصر عند التمرير
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+
+                if (cardPosition < screenPosition) {
+                    card.classList.add('glow-effect');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+﻿@model UserRoleVm
+@{
+    ViewData["Title"] = "Manage Roles";
+}
+<style>
+    .btn-outline-info {
+        color: #d4af37;
+        border-color: #d4af37;
+    }
+
+        .btn-outline-info:hover {
+            background-color: #d4af37;
+            color: #0a0a0a;
+        }
+
+    .card {
+        background-color: #141414 !important;
+        border: 1px solid #2a2a2a !important;
+    }
+
+    .card-header.bg-info {
+        background: linear-gradient(135deg, #d4af37 0%, #b8912a 100%) !important;
+        color: #0a0a0a !important;
+    }
+
+    .card-footer.bg-body-tertiary {
+        background-color: #1c1c1c !important;
+        border-top: 1px solid #2a2a2a !important;
+    }
+
+    .form-check-input:checked {
+        background-color: #d4af37 !important;
+        border-color: #d4af37 !important;
+    }
+
+    .btn-primary {
+        background-color: #d4af37;
+        border-color: #d4af37;
+        color: #0a0a0a;
+    }
+
+        .btn-primary:hover {
+            background-color: #b8912a;
+            border-color: #b8912a;
+            color: #0a0a0a;
+        }
+</style>
+<a href="@Url.Action("Index", "User")" class="btn btn-outline-info mb-4">
+    <i class="bi bi-arrow-left"></i> Back to User List
+</a>
+<form method="post">
+    <div class="card shadow-lg border-0 rounded-4 bg-light-subtle dark-mode-bg text-dynamic">
+        <div class="card-header bg-info text-white rounded-top-4">
+            <h3 class="mb-1">@Model.UserName</h3>
+            <p class="mb-0 small">Assign or Remove Roles for the User</p>
+        </div>
+        <div class="card-body">
+            <input type="hidden" asp-for="UserId" />
+            @for (int i = 0; i < Model.Roles.Count; i++)
+            {
+                <div class="form-check mb-3 ps-2">
+                    <input asp-for="Roles[i].IsSelected" type="checkbox" class="form-check-input" id="role-@i" />
+                    <label for="role-@i" class="form-check-label fw-medium">
+                        @Model.Roles[i].RoleName
+                    </label>
+                    <input asp-for="Roles[i].RoleName" type="hidden" />
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-body-tertiary text-end rounded-bottom-4">
+            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-check-circle me-1"></i> Save Changes
+            </button>
+        </div>
+    </div>
+</form>

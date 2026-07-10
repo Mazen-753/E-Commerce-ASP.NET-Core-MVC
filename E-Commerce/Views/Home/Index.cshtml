@@ -1,0 +1,401 @@
+﻿@{
+    ViewData["Title"] = "E-Commerce";
+}
+
+
+
+@model IEnumerable<Product>
+
+<h2 class="page-title mb-4">Product List</h2>
+
+<!-- Search Bar with Filters -->
+<div class="search-panel mb-4">
+    <form asp-action="Search" method="get" class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Search</label>
+            <input type="text" name="query" class="form-control" placeholder="Search products..." value="@ViewData["SearchQuery"]">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Min Price</label>
+            <input type="number" name="minPrice" class="form-control" placeholder="0.00" step="0.01" value="@ViewData["MinPrice"]">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Max Price</label>
+            <input type="number" name="maxPrice" class="form-control" placeholder="0.00" step="0.01" value="@ViewData["MaxPrice"]">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Min Rating</label>
+            <input type="number" name="minRate" class="form-control" placeholder="0" value="@ViewData["MinRate"]">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Max Rating</label>
+            <input type="number" name="maxRate" class="form-control" placeholder="5" value="@ViewData["MaxRate"]">
+        </div>
+        <div class="col-md-1 d-flex gap-2">
+            <button type="submit" class="btn btn-gold w-100">Search</button>
+        </div>
+        <div class="col-12 text-end">
+            <a href="/Home/Index" class="btn btn-outline-light btn-sm mt-2">Reset Filters</a>
+        </div>
+    </form>
+</div>
+
+<!-- Product Cards with Compare Form -->
+<form id="compareForm">
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 product-card @(product.IsBestSeller ? "best-seller-card" : "")">
+                    <!-- Best Seller Ribbon -->
+                    @if (product.IsBestSeller)
+                    {
+                        <div class="best-seller-ribbon">
+                            <span>BEST SELLER</span>
+                        </div>
+                    }
+
+                    <div class="image-wrapper">
+                        <img src="~/Images/@(string.IsNullOrEmpty(product.ImageUrl) ? "placeholder.jpg" : product.ImageUrl)"
+                             class="card-img-top product-image"
+                             alt="@product.Name"
+                             loading="lazy">
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">
+                            @product.Name
+                        </h5>
+
+                        <p class="card-text text-truncate product-desc">@product.Description</p>
+                        <ul class="list-unstyled small mb-3 product-meta">
+                            <li><strong>Price:</strong> <span class="price-tag">@product.Price.ToString("C")</span></li>
+                            <li><strong>Rating:</strong> <span class="rating-tag">★ @product.Rating</span></li>
+                            <li>
+                                <strong>Availability:</strong>
+                                @if (product.Stock > 0)
+                                {
+                                    <span class="text-success">@product.Stock available</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Out of Stock</span>
+                                }
+                            </li>
+                            <li><strong>Sales Count:</strong> @product.SalesCount</li>
+                        </ul>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <a href="/product/details/@product.Id" class="btn btn-outline-gold btn-sm">Details</a>
+
+                            <!-- Compare Checkbox -->
+                            <div class="form-check compare-check">
+                                <input class="form-check-input" type="checkbox" value="@product.Id" id="compare-@product.Id" name="selectedProducts">
+                                <label class="form-check-label" for="compare-@product.Id">Compare</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Compare Button -->
+    <div class="text-center mt-4">
+        <button type="button" class="btn btn-gold px-4" id="compareBtn">Compare Products</button>
+        <p id="compareMessage" class="text-danger mt-2" style="display:none;">Please select at least two products to compare.</p>
+    </div>
+</form>
+
+<!-- Pagination -->
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center mt-4">
+        <li class="page-item @(ViewBag.Page == 1 ? "disabled" : "")">
+            <a class="page-link" href="/Home/Index?page=@(ViewBag.Page - 1)&pageSize=@ViewBag.PageSize">Previous</a>
+        </li>
+        @for (var i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(ViewBag.Page == i ? "active" : "")">
+                <a class="page-link" href="/Home/Index?page=@i&pageSize=@ViewBag.PageSize">@i</a>
+            </li>
+        }
+        <li class="page-item @(ViewBag.Page == ViewBag.TotalPages ? "disabled" : "")">
+            <a class="page-link" href="/Home/Index?page=@(ViewBag.Page + 1)&pageSize=@ViewBag.PageSize">Next</a>
+        </li>
+    </ul>
+</nav>
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+    }
+
+    .page-title {
+        color: var(--text-primary);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 12px;
+        display: inline-block;
+    }
+
+    /* Search Panel */
+    .search-panel {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+        .search-panel .form-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+        }
+
+        .search-panel .form-control {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 8px;
+        }
+
+            .search-panel .form-control:focus {
+                background-color: var(--bg-main);
+                border-color: var(--gold);
+                box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+                color: var(--text-primary);
+            }
+
+            .search-panel .form-control::placeholder {
+                color: #666;
+            }
+
+    /* Buttons */
+    .btn-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+        border: none;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+    }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 100%);
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+        }
+
+    .btn-outline-gold {
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        background: transparent;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+    }
+
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            color: #0a0a0a;
+        }
+
+    .btn-outline-light {
+        border-radius: 8px;
+    }
+
+    /* Product Cards */
+    .product-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.3s ease;
+        color: var(--text-primary);
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        }
+
+    .image-wrapper {
+        background-color: #000;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 250px;
+        object-fit: contain;
+        background-color: #000;
+        padding: 10px;
+    }
+
+    .card-title {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .product-desc {
+        color: var(--text-muted);
+    }
+
+    .product-meta li {
+        color: var(--text-muted);
+        margin-bottom: 4px;
+    }
+
+    .product-meta strong {
+        color: var(--text-primary);
+    }
+
+    .price-tag {
+        color: var(--gold);
+        font-weight: 700;
+    }
+
+    .rating-tag {
+        color: var(--gold-soft);
+    }
+
+    .compare-check .form-check-input {
+        background-color: var(--bg-main);
+        border-color: var(--border-subtle);
+    }
+
+        .compare-check .form-check-input:checked {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+
+    .compare-check .form-check-label {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    /* Best Seller Effect */
+    .best-seller-card {
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        background: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(20,20,20,1) 60%);
+    }
+
+        .best-seller-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient( to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 45%, rgba(212,175,55,0.15) 50%, rgba(255,255,255,0) 55%, rgba(255,255,255,0) 100% );
+            transform: rotate(30deg);
+            animation: hologram 3s infinite;
+            pointer-events: none;
+        }
+
+    @@keyframes hologram {
+        0% {
+            transform: rotate(30deg) translate(-30%, -30%);
+        }
+
+        100% {
+            transform: rotate(30deg) translate(30%, 30%);
+        }
+    }
+
+    .best-seller-ribbon {
+        position: absolute;
+        top: 15px;
+        right: -30px;
+        background: linear-gradient(45deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+        padding: 5px 30px;
+        transform: rotate(45deg);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        z-index: 1;
+    }
+
+    /* Pagination */
+    .pagination .page-link {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+    }
+
+        .pagination .page-link:hover {
+            background-color: var(--bg-elevated);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+    .pagination .active .page-link {
+        background-color: var(--gold);
+        border-color: var(--gold);
+        color: #0a0a0a;
+        font-weight: 700;
+    }
+
+    .pagination .disabled .page-link {
+        color: #4a4a4a;
+        pointer-events: none;
+        background-color: var(--bg-card);
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const compareBtn = document.getElementById("compareBtn");
+        const checkboxes = document.querySelectorAll('input[name="selectedProducts"]');
+        const message = document.getElementById("compareMessage");
+
+        // استرجع التحديدات السابقة من Local Storage
+        let selectedIds = JSON.parse(localStorage.getItem("compareList")) || [];
+
+        // عند تحميل الصفحة، فعل الـ checkbox لو كان محدد مسبقًا
+        checkboxes.forEach(cb => {
+            if (selectedIds.includes(parseInt(cb.value))) {
+                cb.checked = true;
+            }
+
+            cb.addEventListener("change", function () {
+                const id = parseInt(cb.value);
+                if (cb.checked) {
+                    if (!selectedIds.includes(id)) selectedIds.push(id);
+                } else {
+                    selectedIds = selectedIds.filter(x => x !== id);
+                }
+                localStorage.setItem("compareList", JSON.stringify(selectedIds));
+            });
+        });
+
+        compareBtn.addEventListener("click", function () {
+            if (selectedIds.length < 2) {
+                message.style.display = 'block';
+            } else {
+                message.style.display = 'none';
+                const ids = selectedIds.join(',');
+                window.location.href = '@Url.Action("Compare", "Home")' + '?ids=' + ids;
+            }
+        });
+    });
+</script>

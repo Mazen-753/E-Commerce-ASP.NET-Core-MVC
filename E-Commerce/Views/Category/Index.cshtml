@@ -1,0 +1,255 @@
+﻿@model List<Category>
+
+@{
+    ViewBag.Title = "Categories";
+}
+
+<style>
+    :root {
+        --bg-main: #0a0a0a;
+        --bg-card: #141414;
+        --bg-elevated: #1c1c1c;
+        --border-subtle: #2a2a2a;
+        --gold: #d4af37;
+        --gold-soft: #e8c766;
+        --text-primary: #f2f2f2;
+        --text-muted: #9a9a9a;
+        --text-white: #ffffff;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ✅ الأزرار */
+    .btn-noir-outline {
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold-soft);
+        transition: all 0.3s ease;
+    }
+
+        .btn-noir-outline:hover {
+            background-color: var(--gold);
+            color: #0a0a0a;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+    .btn-noir-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, #b8912a 100%);
+        color: #0a0a0a;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-noir-gold:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            color: #0a0a0a;
+        }
+
+    .btn-noir-warning {
+        background-color: rgba(212, 175, 55, 0.15);
+        color: var(--gold-soft);
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        transition: all 0.3s ease;
+    }
+
+        .btn-noir-warning:hover {
+            background-color: var(--gold);
+            color: #0a0a0a;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+    .btn-noir-danger {
+        background-color: rgba(220, 53, 69, 0.15);
+        color: #ff8a8a;
+        border: 1px solid rgba(220, 53, 69, 0.4);
+        transition: all 0.3s ease;
+    }
+
+        .btn-noir-danger:hover {
+            background-color: #dc3545;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(220, 53, 69, 0.5);
+        }
+
+    /* ✅ الجدول - الألوان متظبطة */
+    .table {
+        background-color: var(--bg-card) !important;
+        border: none !important;
+        border-radius: 12px;
+        overflow: hidden;
+        color: var(--text-white) !important; /* ✅ النصوص بيضاء */
+    }
+
+        .table th {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            color: var(--gold-soft) !important; /* ✅ عناوين ذهبية */
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3) !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 15px 12px;
+        }
+
+        .table td {
+            color: var(--text-white) !important; /* ✅ النصوص بيضاء */
+            vertical-align: middle;
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            background-color: transparent !important;
+        }
+
+    /* ✅ تظليل الصفوف بالتناوب */
+    .table-striped > tbody > tr:nth-of-type(odd) > * {
+        background-color: rgba(255, 255, 255, 0.03) !important;
+    }
+
+    /* ✅ عند التمرير على الصف */
+    .table-hover tbody tr {
+        transition: all 0.3s ease;
+        background-color: transparent !important;
+    }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(212, 175, 55, 0.08) !important;
+        }
+
+            .table-hover tbody tr:hover td {
+                color: #ffffff !important;
+            }
+
+        .table-hover tbody tr:last-child td {
+            border-bottom: none !important;
+        }
+
+    /* ✅ التنبيه */
+    .alert-noir {
+        background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+        color: var(--text-primary);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+        .alert-noir strong {
+            color: var(--gold-soft);
+        }
+
+        .alert-noir i {
+            color: var(--gold);
+        }
+
+    /* ✅ العنوان */
+    .page-header h2 {
+        color: var(--gold-soft);
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .page-header i {
+        color: var(--gold);
+    }
+
+    /* ✅ الأزرار الصغيرة */
+    .btn-sm {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+        .btn-sm i {
+            margin-right: 6px;
+        }
+
+    /* ✅ الترقيم */
+    .table td:first-child {
+        color: var(--text-muted) !important;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* ✅ اسم الفئة */
+    .table td:nth-child(2) {
+        font-weight: 500;
+        color: #ffffff !important;
+    }
+
+    /* ✅ تنسيق العمليات */
+    .table td:last-child {
+        white-space: nowrap;
+    }
+
+    /* ✅ تحسين الحواف */
+    .table-responsive {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ✅ زر Back */
+    .btn-noir-outline i {
+        margin-right: 8px;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- Back Button -->
+    <a href="@Url.Action("Index", "Home")" class="btn btn-noir-outline mb-4 rounded-pill shadow-sm px-4 py-2">
+        <i class="bi bi-arrow-left-circle"></i> Back to Home
+    </a>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold page-header"><i class="bi bi-folder-fill me-2"></i> Categories</h2>
+        <a href="/Category/Create" class="btn btn-noir-gold rounded-pill shadow-sm px-4 py-2">
+            <i class="bi bi-plus-circle"></i> Add Category
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-noir text-center shadow-sm rounded-3" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            No categories found. Click <strong>"Add Category"</strong> to create one!
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm rounded-4">
+            <table class="table table-hover align-middle table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">#</th>
+                        <th style="width: 60%;">Category Name</th>
+                        <th style="width: 30%;" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>@category.Id</td>
+                            <td>@category.Name</td>
+                            <td class="text-center">
+                                <a href="/Category/Edit?Id=@category.Id" class="btn btn-noir-warning btn-sm rounded-pill shadow-sm me-2">
+                                    <i class="bi bi-pencil-square"></i> Update
+                                </a>
+                                <a href="/Category/Delete?Id=@category.Id" class="btn btn-noir-danger btn-sm rounded-pill shadow-sm">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

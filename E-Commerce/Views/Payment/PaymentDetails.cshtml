@@ -1,0 +1,202 @@
+﻿@model Payment
+@{
+    ViewData["Title"] = "Payment Details";
+}
+
+<style>
+    /* Dark Mode Base Styling */
+    body {
+        background-color: #0a0a0a;
+        font-family: 'Roboto', sans-serif;
+        color: #f2f2f2;
+    }
+
+    /* Card Styling with Glow Effect */
+    .card {
+        background-color: #141414;
+        border-radius: 15px;
+        border: 1px solid #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+    /* Gradient Header with Animation */
+    .card-header {
+        background: linear-gradient(to right, #d4af37, #d4af37);
+        border-radius: 15px 15px 0 0 !important;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient( to bottom right, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60% );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+
+    @@keyframes shine {
+        0% {
+            transform: rotate(30deg) translate(-30%, -30%);
+        }
+
+        100% {
+            transform: rotate(30deg) translate(30%, 30%);
+        }
+    }
+
+    /* Text Styling */
+    .text-dark {
+        color: #f0f0f0 !important;
+    }
+
+    .text-muted {
+        color: #9a9a9a !important;
+    }
+
+    /* Button Styling */
+    .btn-outline-secondary {
+        color: #ccc;
+        border-color: #555;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #d4af37;
+            color: #0a0a0a;
+            border-color: #d4af37;
+        }
+
+    .btn-outline-warning {
+        color: #d4af37;
+        border-color: #d4af37;
+    }
+
+        .btn-outline-warning:hover {
+            background-color: #d4af37;
+            color: #0a0a0a;
+        }
+
+    /* Hover Effects for Info Items */
+    .mb-3:hover {
+        transform: translateX(5px);
+        transition: transform 0.3s ease;
+    }
+
+    /* Responsive Grid Layout */
+    @@media (max-width: 768px) {
+        .row {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="container my-5">
+    <!-- Card with Hover Animation -->
+    <div class="card shadow-lg border-0 rounded-lg">
+        <!-- Animated Header -->
+        <div class="card-header text-white text-center py-3">
+            <h4 class="mb-0 floating-title">Payment Information</h4>
+        </div>
+
+        <div class="card-body">
+            <!-- Grid layout with Hover Effects -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Order ID</strong>
+                        <p class="text-muted fs-5">@Model.OrderId</p>
+                    </div>
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Payment Method</strong>
+                        <p class="text-muted fs-5">@Model.PaymentMetod</p>
+                    </div>
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Amount</strong>
+                        <p class="text-muted fs-5">$@Model.Amount</p>
+                    </div>
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Payment Date</strong>
+                        <p class="text-muted fs-5">@Model.PaymentDate.ToString("MMMM dd, yyyy")</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Customer Name</strong>
+                        <p class="text-muted fs-5">@Model.Order.User.FullName</p>
+                    </div>
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Customer Address</strong>
+                        <p class="text-muted fs-5">@Model.Order.User.Address</p>
+                    </div>
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Shipping Address</strong>
+                        <p class="text-muted fs-5">@Model.Order.ShippingAddress</p>
+                    </div>
+                    <div class="mb-3 info-item">
+                        <strong class="text-dark">Customer Phone</strong>
+                        <p class="text-muted fs-5">@Model.Order.User.PhoneNumber</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons with Hover Effects -->
+            <div class="d-flex justify-content-between mt-4">
+                <button class="btn btn-outline-secondary btn-lg btn-hover-grow" onclick="window.location.href='@Url.Action("Index", "Payment")'">
+                    <i class="fas fa-arrow-left"></i> Back to Payment List
+                </button>
+                <button class="btn btn-outline-warning btn-lg btn-hover-grow" onclick="window.location.href='@Url.Action("Edit", new { id = Model.OrderId })'">
+                    <i class="fas fa-edit"></i> Edit Payment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Additional animations
+    document.querySelectorAll('.info-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(8px)';
+            this.style.transition = 'all 0.3s ease';
+        });
+
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+        });
+    });
+
+    // Title floating animation
+    const title = document.querySelector('.floating-title');
+    if (title) {
+        title.style.animation = 'floating 3s ease-in-out infinite';
+    }
+
+    document.head.insertAdjacentHTML('beforeend', `
+        <style>
+            @@keyframes floating {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-5px); }
+                100% { transform: translateY(0px); }
+            }
+
+            .btn-hover-grow {
+                transition: all 0.3s ease;
+            }
+
+            .btn-hover-grow:hover {
+                transform: scale(1.05);
+            }
+        </style>
+    `);
+</script>
